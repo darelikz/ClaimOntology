@@ -13,7 +13,7 @@ authors = [{name = "ClaimGuard contributors"}]
 dependencies = [
   "pydantic>=2.7,<3",
   "reportlab>=4,<6",
-  "pdfplumber>=0.11,<1",
+  "pdfplumber>=0.11.11,<1",
   "rdflib>=7,<8",
   "pyshacl>=0.25,<0.31",
   "xlrd>=2.0.1,<3",
