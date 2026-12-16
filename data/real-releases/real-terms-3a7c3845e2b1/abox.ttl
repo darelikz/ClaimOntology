@@ -1,0 +1,51 @@
+@prefix ns1: <https://claimguard.local/certified#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ns1:RULE-PINGAN-ANNUAL_LIMIT a ns1:Rule ;
+    ns1:exactSourceText "保证续保期间内赔付限额 800万"@zh ;
+    ns1:executionStatus "not_executable_until_operational_certification" ;
+    ns1:normalizedValue "{\"guaranteed_renewal_period\":8000000,\"general\":2000000,\"specified_disease\":2000000,\"unit\":\"CNY\",\"scope\":\"分项限额\"}"@zh ;
+    ns1:reviewer "审核员1" ;
+    ns1:sourcePage 15 ;
+    ns1:sourceSha256 "2803e18ca64d2fb3af3987d1d33ba8ba48989e081141b6f3113c193366b5cd86" .
+
+ns1:RULE-PINGAN-DEDUCTIBLE a ns1:Rule ;
+    ns1:exactSourceText "年免赔额 1万"@zh ;
+    ns1:executionStatus "not_executable_until_operational_certification" ;
+    ns1:normalizedValue "{\"amount\":10000,\"currency\":\"CNY\",\"period\":\"保险期间\",\"scope\":\"单一被保险人\",\"basic_medical_insurance_offset\":false}"@zh ;
+    ns1:reviewer "审核员1" ;
+    ns1:sourcePage 15 ;
+    ns1:sourceSha256 "2803e18ca64d2fb3af3987d1d33ba8ba48989e081141b6f3113c193366b5cd86" .
+
+ns1:RULE-PINGAN-EXCLUSIONS a ns1:Rule ;
+    ns1:exactSourceText "3.1 责任免除 1 . 因 下 列 情 形 之 一 导 致 被 保 险 人 接 受 本 主 险 合 同 保 险 责 任 范 围 内 的 就医"@zh ;
+    ns1:executionStatus "not_executable_until_operational_certification" ;
+    ns1:normalizedValue "{\"event_exclusion_groups\":18,\"expense_exclusion_groups\":8,\"includes\":[\"故意行为及违法犯罪\",\"高风险活动\",\"既往症及特别约定除外疾病\",\"精神和行为障碍治疗\",\"美容整形及非功能性治疗\",\"生育及不孕不育相关\",\"牙科口腔科\",\"实验性治疗\",\"非医嘱治疗或购药\",\"非医院实施或收费\",\"未经批准治疗或药品\",\"康复治疗\",\"中草药及泡制酒制剂\",\"基因疗法和细胞免疫疗法\",\"部分人工器官\",\"非一次性及非处方医疗器械\"]}"@zh ;
+    ns1:reviewer "审核员1" ;
+    ns1:sourcePage 8 ;
+    ns1:sourceSha256 "2803e18ca64d2fb3af3987d1d33ba8ba48989e081141b6f3113c193366b5cd86" .
+
+ns1:RULE-PINGAN-HOSPITAL_SCOPE a ns1:Rule ;
+    ns1:exactSourceText "医院范围 二级以上（含二级）公立医院普通部"@zh ;
+    ns1:executionStatus "not_executable_until_operational_certification" ;
+    ns1:normalizedValue "{\"region\":\"中国大陆（不含港澳台）\",\"level\":\"二级以上（含二级）\",\"ownership\":\"公立医院\",\"department\":\"普通部\",\"excluded_departments\":[\"特需部\",\"VIP部\",\"国际部\",\"国际医疗中心\"],\"excluded_institutions\":[\"疗养院\",\"护理院\",\"康复机构\",\"戒酒或戒毒中心\",\"精神心理治疗中心\",\"联合医院或联合病房\"]}"@zh ;
+    ns1:reviewer "审核员1" ;
+    ns1:sourcePage 15 ;
+    ns1:sourceSha256 "2803e18ca64d2fb3af3987d1d33ba8ba48989e081141b6f3113c193366b5cd86" .
+
+ns1:RULE-PINGAN-REIMBURSEMENT_RATIO a ns1:Rule ;
+    ns1:exactSourceText "100%赔付（基本医疗保险罚则60%）"@zh ;
+    ns1:executionStatus "not_executable_until_operational_certification" ;
+    ns1:normalizedValue "{\"default\":1.0,\"basic_medical_insurance_penalty\":0.6}"@zh ;
+    ns1:reviewer "审核员1" ;
+    ns1:sourcePage 15 ;
+    ns1:sourceSha256 "2803e18ca64d2fb3af3987d1d33ba8ba48989e081141b6f3113c193366b5cd86" .
+
+ns1:RULE-PINGAN-WAITING_PERIOD a ns1:Rule ;
+    ns1:exactSourceText "等待期 90天"@zh ;
+    ns1:executionStatus "not_executable_until_operational_certification" ;
+    ns1:normalizedValue "{\"days\":90,\"exceptions\":[\"意外伤害\",\"保证续保期间内按约定完成续保\"]}"@zh ;
+    ns1:reviewer "审核员1" ;
+    ns1:sourcePage 15 ;
+    ns1:sourceSha256 "2803e18ca64d2fb3af3987d1d33ba8ba48989e081141b6f3113c193366b5cd86" .
+

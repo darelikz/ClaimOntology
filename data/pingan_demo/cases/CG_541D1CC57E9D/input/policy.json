@@ -1,0 +1,14 @@
+{
+  "annual_deductible": "10000",
+  "annual_limit": "2000000",
+  "application_date": "2024-12-27",
+  "basic_medical_insurance_penalty": true,
+  "contract_version": "real-terms-3a7c3845e2b1",
+  "effective_date": "2025-01-01",
+  "endorsements": [],
+  "expiry_date": "2025-12-31",
+  "policy_id": "POL_CG_541D1CC57E9D",
+  "prior_paid_amount": "0.00",
+  "reimbursement_ratio": "1.0",
+  "source_clause": "real-terms-3a7c3845e2b1"
+}

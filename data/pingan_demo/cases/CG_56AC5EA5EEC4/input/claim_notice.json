@@ -1,0 +1,26 @@
+{
+  "applied_deductible": "10000.00",
+  "applied_ratio": "1.0",
+  "approved_amount": "17588.00",
+  "case_id": "CG_56AC5EA5EEC4",
+  "claim_id": "CLM_CG_56AC5EA5EEC4",
+  "claimed_amount": "32490.00",
+  "decision": "APPROVED_PARTIAL",
+  "deductions": [
+    {
+      "amount": "912.00",
+      "item_code": "DEMO_COMPANION",
+      "item_name": "陪护费",
+      "reason": "演示合同：非医疗陪护费用除外",
+      "rule_id": "CG-DEMO-EXCLUSION-1"
+    },
+    {
+      "amount": "3990.00",
+      "item_code": "DEMO_TONIC",
+      "item_name": "滋补类中药",
+      "reason": "演示合同：滋补类药品除外",
+      "rule_id": "CG-DEMO-EXCLUSION-1"
+    }
+  ],
+  "rationale": "依据real-terms-3a7c3845e2b1及演示除外规则生成；金额可追溯至逐步理算记录。"
+}

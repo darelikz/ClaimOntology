@@ -1,0 +1,17 @@
+@prefix c: <https://claimguard.local/certified#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+c:CertifiedRuleShape a sh:NodeShape ;
+    sh:property [ sh:message "认证规则必须保留逐字原文" ;
+            sh:minCount 1 ;
+            sh:path c:exactSourceText ],
+        [ sh:datatype xsd:integer ;
+            sh:minCount 1 ;
+            sh:path c:sourcePage ],
+        [ sh:minCount 1 ;
+            sh:path c:sourceSha256 ],
+        [ sh:minCount 1 ;
+            sh:path c:reviewer ] ;
+    sh:targetClass c:Rule .
+

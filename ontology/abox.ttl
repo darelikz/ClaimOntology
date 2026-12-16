@@ -1,0 +1,178 @@
+@prefix : <https://claimguard.local/ontology#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# ============================================================
+# ABOX（事实层）
+# 说明：案例结构取自公开条款演示锚点（理赔结果通知书、
+# 分红型终身寿险彩页、开放列举除外清单、两种费用补偿口径），
+# 金额与姓名均为演示重构，不含任何真实客户信息。
+# ============================================================
+
+#######################################################################
+# 1. 保单、条款版本、责任
+#######################################################################
+
+:P001 a :Policy ; rdfs:label "终身寿险保单（演示）"@zh ;
+    :hasBenefit :B_MEDICAL , :B_ALLOWANCE , :B_DEATH ;
+    :hasVersion :V2020 , :V2024 .
+
+:V2020 a :PolicyVersion ;
+    :hasField "等待期" ; :hasValue "90" ; :hasUnit "天" ;
+    :hasConditionText "等待期内因疾病出险不给付" ;
+    :hasScheme "方案A" ;
+    :hasSource "产品条款V2020 第2.3条 P12" ;
+    :validFrom "2020-01-01T00:00:00"^^xsd:dateTime ;
+    :validTo   "2023-12-31T23:59:59"^^xsd:dateTime ;
+    :recordedAt "2020-01-01T00:00:00"^^xsd:dateTime .
+
+:V2024 a :PolicyVersion ;
+    :hasField "等待期" ; :hasValue "90" ; :hasUnit "天" ;
+    :hasConditionText "等待期内因疾病出险不给付" ;
+    :hasScheme "方案A" ;
+    :hasSource "产品条款V2024 第2.3条 P13" ;
+    :validFrom "2024-01-01T00:00:00"^^xsd:dateTime ;
+    :validTo   "2099-12-31T23:59:59"^^xsd:dateTime ;
+    :recordedAt "2024-01-01T00:00:00"^^xsd:dateTime .
+
+:V2024 :supersedes :V2020 .
+:E2024 a :Endorsement ;
+    :hasField "住院津贴日额" ; :hasValue "200" ; :hasUnit "元/天" ;
+    :hasConditionText "按实际住院天数扣除免赔天数后给付" ;
+    :hasScheme "方案A" ;
+    :hasSource "批单2024-06-01 P1" ;
+    :validFrom "2024-06-01T00:00:00"^^xsd:dateTime ;
+    :validTo   "2099-12-31T23:59:59"^^xsd:dateTime ;
+    :recordedAt "2024-06-01T00:00:00"^^xsd:dateTime .
+
+:B_MEDICAL a :Benefit ; rdfs:label "医疗费用补偿责任"@zh ;
+    :hasCondition :C_WAITING , :C_VALIDITY ;
+    :hasExclusion :X_TONIC , :X_NONMEDICAL .
+:B_ALLOWANCE a :Benefit ; rdfs:label "住院津贴责任"@zh ;
+    :hasCondition :C_WAITING , :C_HOSPDAYS .
+:B_DEATH a :Benefit ; rdfs:label "身故保险金责任"@zh ;
+    :hasCondition :C_VALIDITY .
+
+:C_WAITING a :Condition ; :hasField "等待期" ; :hasValue "90" ; :hasUnit "天" .
+:C_VALIDITY a :Condition ; :hasField "保单效力" ; :hasValue "有效" ; :hasUnit "—" .
+:C_HOSPDAYS a :Condition ; :hasField "住院天数" ; :hasValue "3" ; :hasUnit "天" .
+
+:X_TONIC a :Exclusion ; rdfs:label "滋补药品除外（开放列举）"@zh ;
+    :hasConditionText "如人参、西洋参等滋补类中药不予赔付" ;
+    :hasSource "产品条款V2024 第8.2条 P27" .
+:X_NONMEDICAL a :Exclusion ; rdfs:label "非医疗费用除外"@zh .
+
+#######################################################################
+# 2. 案件、通知书、费用项目与同义归类链
+#######################################################################
+
+:S001 a :ClaimCase ; rdfs:label "案件S001：事故时点晚于批单生效"@zh ;
+    :incidentDate "2025-03-15T00:00:00"^^xsd:dateTime ;
+    :governedBy :V2024 ;
+    :hasDocument :N001 ;
+    :usesBasis :BASIS_1 ;
+    :computedBy :TOOL_CLAIMCHECK ;
+    :reviewedBy :ADJ_01 ;
+    :hasSnapshot :SNAP_CLAIM_S001 ;
+    :hasInsured :PAT_01 ;
+    :atHospital :HOSP_01 ;
+    :hasDiagnosis :DX_01 .
+
+#######################################################################
+# 2b. 医学实体：被保险人 / 医院 / 疾病 / 诊断 / 病史
+# 编码取自国家临床版 ICD-10 2.0（A00.000 形式的亚目级）
+#######################################################################
+
+:PAT_01 a :Insured ; rdfs:label "被保险人（合成）"@zh ;
+    :hasMedicalEvent :ME_01 .
+
+# 医院等级作为独立实体：门禁规则可校验，而不再是硬编码字符串
+:HOSP_01 a :Hospital ; rdfs:label "演示公立医院"@zh ;
+    :hospitalIsPublic true ;
+    :hospitalLevel :HL_3A .
+:HL_3A a :HospitalLevel ; :hospitalLevelCode "三级甲等" ;
+    rdfs:label "三级甲等"@zh .
+
+# 疾病概念及其 ICD 层级（亚目 → 类目 → 章）
+:DIS_J18_900 a :Disease ; :icdCode "J18.900" ; rdfs:label "肺炎"@zh ;
+    :icdParent :DIS_J18 .
+:DIS_J18 a :Disease ; :icdCode "J18" ; rdfs:label "肺炎，病原体未特指"@zh ;
+    :icdParent :DIS_J .
+:DIS_J a :Disease ; :icdCode "J" ; rdfs:label "呼吸系统疾病（章）"@zh .
+
+# 本次诊断（观测事件）→ 指向疾病概念
+:DX_01 a :Diagnosis ; rdfs:label "本次住院主要诊断"@zh ;
+    :diagnoses :DIS_J18_900 .
+
+# 投保前病史：2型糖尿病（用于验证既往症回溯的层级上溯）
+:DIS_E11_900 a :Disease ; :icdCode "E11.900" ; rdfs:label "2型糖尿病"@zh ;
+    :icdParent :DIS_E11 .
+:DIS_E11 a :Disease ; :icdCode "E11" ; rdfs:label "2型糖尿病类目"@zh ;
+    :icdParent :DIS_E .
+:DIS_E a :Disease ; :icdCode "E" ; rdfs:label "内分泌营养代谢疾病（章）"@zh .
+
+:DX_HIST_01 a :Diagnosis ; rdfs:label "投保前诊断"@zh ;
+    :diagnoses :DIS_E11_900 .
+:ME_01 a :MedicalEvent ; rdfs:label "投保前2型糖尿病史"@zh ;
+    :eventDate "2021-06-01"^^xsd:date ;
+    :eventDiagnosis :DX_HIST_01 .
+
+:N001 a :ClaimNotice ; rdfs:label "理赔结果通知书（脱敏重构）"@zh ;
+    :hasItem :E_RENSENG , :E_XIYANGSHEN , :E_BED , :E_SURGERY .
+
+:E_RENSENG a :ExpenseItem ; :hasField "人参" ; :amountCNY "50.84"^^xsd:decimal .
+:E_XIYANGSHEN a :ExpenseItem ; :hasField "西洋参片" ; :amountCNY "86.00"^^xsd:decimal .
+:E_BED a :ExpenseItem ; :hasField "床位费" ; :amountCNY "360.00"^^xsd:decimal .
+:E_SURGERY a :ExpenseItem ; :hasField "手术费" ; :amountCNY "4800.00"^^xsd:decimal .
+:E_HUQISHEN a :ExpenseItem ; :hasField "花旗参" .
+:E_TONIC_CLASS a :ExpenseItem ; :hasField "滋补类中药（开放列举类目）" ;
+    :excludedBy :X_TONIC .
+
+# 同义归类链：传递性 + 属性链 → 推理机推导出"西洋参片/人参"命中除外
+:E_RENSENG      :synonymOf :E_TONIC_CLASS .
+:E_XIYANGSHEN   :synonymOf :E_HUQISHEN .
+:E_HUQISHEN     :synonymOf :E_TONIC_CLASS .
+
+# 费用补偿口径一（本案件适用）
+:BASIS_1 a :BasisNetThenRatio ; rdfs:label "口径一"@zh .
+:TOOL_CLAIMCHECK a :Tool ; rdfs:label "claimcheck MCP 确定性核验服务"@zh .
+:ADJ_01 a :Adjuster ; rdfs:label "授权核赔人员（演示）"@zh .
+
+#######################################################################
+# 3. 原子声明与核验结论
+#######################################################################
+
+:S001 :hasAssertion :AS_01 , :AS_02 , :AS_03 .
+
+:AS_01 a :Assertion ; :hasField "保障期限" ; :hasValue "至80周岁" ;
+    :hasOutcome :Correct ; :hasState :Supported ; :anchoredTo :EV_P12 .
+:EV_P12 a :EvidenceAnchor ; :pageNo 12 ; :coordX "118.4"^^xsd:decimal ; :coordY "326.7"^^xsd:decimal .
+
+:AS_02 a :Assertion ; :hasField "年度限额" ; :hasValue "200万元" ;
+    :hasOutcome :Wrong ; :hasState :Conflict ; :anchoredTo :EV_P15 .
+:EV_P15 a :EvidenceAnchor ; :pageNo 15 ; :coordX "92.1"^^xsd:decimal ; :coordY "208.3"^^xsd:decimal .
+
+:AS_03 a :Assertion ; :hasField "免赔额" ; :hasValue "未载明" ;
+    :hasOutcome :Unsupported ; :hasState :Pending ; :anchoredTo :EV_P18 .
+:EV_P18 a :EvidenceAnchor ; :pageNo 18 ; :coordX "150.6"^^xsd:decimal ; :coordY "411.2"^^xsd:decimal .
+
+#######################################################################
+# 4. 版本快照与依赖图（增量失效重算）
+#######################################################################
+
+:SNAP_CLAIM_S001 a :Snapshot ; :dependsOn :SNAP_PARSE , :SNAP_RULE , :SNAP_KNOWLEDGE .
+:SNAP_PARSE a :Snapshot ; rdfs:label "OCR与版面解析快照"@zh .
+:SNAP_RULE a :Snapshot ; rdfs:label "计算口径规则快照"@zh .
+:SNAP_KNOWLEDGE a :Snapshot ; rdfs:label "条款知识版本快照"@zh .
+
+# 独立案件：参数缺失，判"待确认"，不反推参数
+:S002 a :ClaimCase ; rdfs:label "案件S002：给付比例与免赔额未载明"@zh ;
+    :incidentDate "2025-05-02T00:00:00"^^xsd:dateTime ;
+    :governedBy :V2024 ;
+    :usesBasis :BASIS_1 ;
+    :computedBy :TOOL_CLAIMCHECK ;
+    :hasAssertion :AS_04 .
+
+:AS_04 a :Assertion ; :hasField "批准金额" ; :hasValue "待确认" ;
+    :hasOutcome :Unsupported ; :hasState :Pending ; :anchoredTo :EV_P21 .
+:EV_P21 a :EvidenceAnchor ; :pageNo 21 ; :coordX "101.8"^^xsd:decimal ; :coordY "188.5"^^xsd:decimal .

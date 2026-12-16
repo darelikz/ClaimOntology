@@ -1,0 +1,111 @@
+{
+  "case_id": "CG_541D1CC57E9D",
+  "expected_clean": true,
+  "expected_adjudication": {
+    "status": "APPROVED_PARTIAL",
+    "total_billed": "32490.00",
+    "eligible_amount": "27588.00",
+    "deductible_applied": "10000.00",
+    "ratio_applied": "0.6",
+    "remaining_limit": "2000000.00",
+    "payable_amount": "10552.80",
+    "calculation_steps": [
+      {
+        "step": 1,
+        "action": "remove_excluded_items",
+        "input_amount": "32490.00",
+        "output_amount": "27588.00",
+        "rule_id": "CG-DEMO-EXCLUSION-1",
+        "details": {
+          "excluded_total": "4902.00"
+        }
+      },
+      {
+        "step": 2,
+        "action": "apply_deductible",
+        "input_amount": "27588.00",
+        "output_amount": "17588.00",
+        "rule_id": "real-terms-3a7c3845e2b1",
+        "details": {
+          "deductible": "10000.00"
+        }
+      },
+      {
+        "step": 3,
+        "action": "apply_reimbursement_ratio",
+        "input_amount": "17588.00",
+        "output_amount": "10552.80",
+        "rule_id": "real-terms-3a7c3845e2b1",
+        "details": {
+          "ratio": "0.6"
+        }
+      },
+      {
+        "step": 4,
+        "action": "apply_remaining_annual_limit",
+        "input_amount": "10552.80",
+        "output_amount": "10552.80",
+        "rule_id": "real-terms-3a7c3845e2b1",
+        "details": {
+          "remaining_limit": "2000000.00"
+        }
+      }
+    ],
+    "deductions": [
+      {
+        "item_code": "DEMO_COMPANION",
+        "item_name": "陪护费",
+        "amount": "912.00",
+        "reason": "演示合同：非医疗陪护费用除外",
+        "rule_id": "CG-DEMO-EXCLUSION-1"
+      },
+      {
+        "item_code": "DEMO_TONIC",
+        "item_name": "滋补类中药",
+        "amount": "3990.00",
+        "reason": "演示合同：滋补类药品除外",
+        "rule_id": "CG-DEMO-EXCLUSION-1"
+      }
+    ],
+    "review_reasons": [],
+    "rule_references": [
+      "real-terms-3a7c3845e2b1",
+      "CG-DEMO-EXCLUSION-1"
+    ]
+  },
+  "clean_claim_notice": {
+    "claim_id": "CLM_CG_541D1CC57E9D",
+    "case_id": "CG_541D1CC57E9D",
+    "decision": "APPROVED_PARTIAL",
+    "claimed_amount": "32490.00",
+    "approved_amount": "10552.80",
+    "applied_deductible": "10000.00",
+    "applied_ratio": "0.6",
+    "deductions": [
+      {
+        "item_code": "DEMO_COMPANION",
+        "item_name": "陪护费",
+        "amount": "912.00",
+        "reason": "演示合同：非医疗陪护费用除外",
+        "rule_id": "CG-DEMO-EXCLUSION-1"
+      },
+      {
+        "item_code": "DEMO_TONIC",
+        "item_name": "滋补类中药",
+        "amount": "3990.00",
+        "reason": "演示合同：滋补类药品除外",
+        "rule_id": "CG-DEMO-EXCLUSION-1"
+      }
+    ],
+    "rationale": "依据real-terms-3a7c3845e2b1及演示除外规则生成；金额可追溯至逐步理算记录。"
+  },
+  "injected_errors": [],
+  "expected_error_types": [],
+  "gold_access": "evaluation_only",
+  "human_confirmed": true,
+  "reviewer": "审核员1",
+  "review_date": "2026-12-15",
+  "notes": [
+    "补案覆盖：医保罚则 0.6（以有基本医疗保险身份投保但就诊时未取得医保补偿，赔付比例 60%）。"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "accuracy_reporting_allowed": true,
+  "case_count": 22,
+  "dataset": "pingan_certified_parameters",
+  "gold_status": "human_confirmed",
+  "human_confirmed_cases": 22,
+  "known_gaps": [
+    "已知缺口2：annual_limit 仅映射一般医疗保险金 200 万元；特定疾病医疗保险金 200 万元分项限额与保证续保期间 800 万元总限额未参与理算。",
+    "已知缺口3：hospital_scope 的排除机构（疗养院/护理院/康复机构/戒酒戒毒中心/精神心理治疗中心/联合医院或联合病房）未映射到理算器；特需部/VIP/国际部由 department=普通部 逻辑覆盖。"
+  ],
+  "note": "候选案件与候选金标准；须人工逐案确认后才能用于认证口径评测。",
+  "review_date": "2026-12-15",
+  "reviewer": "审核员1",
+  "schema_version": "1.0",
+  "supplement_cases": 2,
+  "supplement_confirmed_cases": 2,
+  "coverage_added": [
+    "BASIC_MEDICAL_INSURANCE_PENALTY",
+    "ANNUAL_LIMIT_BINDING"
+  ]
+}

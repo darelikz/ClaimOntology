@@ -1,0 +1,111 @@
+{
+  "case_id": "CG_B8B5A2F8B128",
+  "expected_clean": true,
+  "expected_adjudication": {
+    "status": "APPROVED_PARTIAL",
+    "total_billed": "28215.00",
+    "eligible_amount": "23958.00",
+    "deductible_applied": "10000.00",
+    "ratio_applied": "1.0",
+    "remaining_limit": "5000.00",
+    "payable_amount": "5000.00",
+    "calculation_steps": [
+      {
+        "step": 1,
+        "action": "remove_excluded_items",
+        "input_amount": "28215.00",
+        "output_amount": "23958.00",
+        "rule_id": "CG-DEMO-EXCLUSION-1",
+        "details": {
+          "excluded_total": "4257.00"
+        }
+      },
+      {
+        "step": 2,
+        "action": "apply_deductible",
+        "input_amount": "23958.00",
+        "output_amount": "13958.00",
+        "rule_id": "real-terms-3a7c3845e2b1",
+        "details": {
+          "deductible": "10000.00"
+        }
+      },
+      {
+        "step": 3,
+        "action": "apply_reimbursement_ratio",
+        "input_amount": "13958.00",
+        "output_amount": "13958.00",
+        "rule_id": "real-terms-3a7c3845e2b1",
+        "details": {
+          "ratio": "1.0"
+        }
+      },
+      {
+        "step": 4,
+        "action": "apply_remaining_annual_limit",
+        "input_amount": "13958.00",
+        "output_amount": "5000.00",
+        "rule_id": "real-terms-3a7c3845e2b1",
+        "details": {
+          "remaining_limit": "5000.00"
+        }
+      }
+    ],
+    "deductions": [
+      {
+        "item_code": "DEMO_COMPANION",
+        "item_name": "陪护费",
+        "amount": "792.00",
+        "reason": "演示合同：非医疗陪护费用除外",
+        "rule_id": "CG-DEMO-EXCLUSION-1"
+      },
+      {
+        "item_code": "DEMO_TONIC",
+        "item_name": "滋补类中药",
+        "amount": "3465.00",
+        "reason": "演示合同：滋补类药品除外",
+        "rule_id": "CG-DEMO-EXCLUSION-1"
+      }
+    ],
+    "review_reasons": [],
+    "rule_references": [
+      "real-terms-3a7c3845e2b1",
+      "CG-DEMO-EXCLUSION-1"
+    ]
+  },
+  "clean_claim_notice": {
+    "claim_id": "CLM_CG_B8B5A2F8B128",
+    "case_id": "CG_B8B5A2F8B128",
+    "decision": "APPROVED_PARTIAL",
+    "claimed_amount": "28215.00",
+    "approved_amount": "5000.00",
+    "applied_deductible": "10000.00",
+    "applied_ratio": "1.0",
+    "deductions": [
+      {
+        "item_code": "DEMO_COMPANION",
+        "item_name": "陪护费",
+        "amount": "792.00",
+        "reason": "演示合同：非医疗陪护费用除外",
+        "rule_id": "CG-DEMO-EXCLUSION-1"
+      },
+      {
+        "item_code": "DEMO_TONIC",
+        "item_name": "滋补类中药",
+        "amount": "3465.00",
+        "reason": "演示合同：滋补类药品除外",
+        "rule_id": "CG-DEMO-EXCLUSION-1"
+      }
+    ],
+    "rationale": "依据real-terms-3a7c3845e2b1及演示除外规则生成；金额可追溯至逐步理算记录。"
+  },
+  "injected_errors": [],
+  "expected_error_types": [],
+  "gold_access": "evaluation_only",
+  "human_confirmed": true,
+  "reviewer": "审核员1",
+  "review_date": "2026-12-15",
+  "notes": [
+    "补案覆盖：annual_limit binding（一般医疗年度限额 200 万元封顶，剩余限额 5000 元，实赔 5000 元）。"
+  ]
+}

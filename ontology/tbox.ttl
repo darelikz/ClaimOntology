@@ -1,0 +1,203 @@
+@prefix : <https://claimguard.local/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+<https://claimguard.local/ontology> a owl:Ontology ;
+    rdfs:label "寿险保障责任核验本体（TBOX）"@zh ;
+    rdfs:comment "把核验单元化记录升级为形式化本体：TBOX 定义模式层，ABOX 承载案件事实层，SHACL 做入库门禁，PROV-O 做事实级溯源。仅用于合成演示，不含真实客户数据。"@zh .
+
+#######################################################################
+# 一、核心业务类（TBOX：模式层）
+#######################################################################
+
+:ClaimCase a owl:Class ; rdfs:label "理赔案件"@zh ;
+    rdfs:comment "一次理赔申请的全部事实：谁、在哪、得了什么病、花了多少钱。承载本案的诊断/医院/费用链接"@zh .
+:Policy a owl:Class ; rdfs:label "保单"@zh .
+:PolicyVersion a owl:Class ; rdfs:label "条款版本"@zh .
+:Endorsement a owl:Class ; rdfs:label "批单"@zh ;
+    rdfs:subClassOf :PolicyVersion .
+:Benefit a owl:Class ; rdfs:label "保障责任"@zh .
+:Exclusion a owl:Class ; rdfs:label "除外责任"@zh .
+:Condition a owl:Class ; rdfs:label "给付条件"@zh .
+:Document a owl:Class ; rdfs:label "材料"@zh .
+:MedicalRecord a owl:Class ; rdfs:subClassOf :Document ; rdfs:label "病历"@zh .
+:DischargeSummary a owl:Class ; rdfs:subClassOf :Document ; rdfs:label "出院小结"@zh ;
+    rdfs:comment "理赔必备材料；缺失时不得自动出具金额"@zh .
+:ItemizedBill a owl:Class ; rdfs:subClassOf :Document ; rdfs:label "费用明细清单"@zh .
+:ClaimNotice a owl:Class ; rdfs:subClassOf :Document ; rdfs:label "理赔结果通知书"@zh .
+:ExpenseItem a owl:Class ; rdfs:label "费用项目"@zh .
+:Person a owl:Class ; rdfs:label "人员"@zh .
+:Adjuster a owl:Class ; rdfs:subClassOf :Person ; rdfs:label "授权核赔人员"@zh .
+
+#######################################################################
+# 一之二、医学领域实体（本体对齐 ICD-10 / 医院等级 / 药品目录）
+# 设计依据：Palantir P1「建模现实世界，不是源数据」——
+# 被保险人是现实实体，不是 tbl_policyholder 的一列。
+#######################################################################
+
+:Patient a owl:Class ; rdfs:label "被保险人"@zh ;
+    rdfs:comment "投保时的自然人。区别于 :Person（泛指人员），Patient 特指被保险标的"@zh .
+:Insured a owl:Class ; rdfs:subClassOf :Patient ; rdfs:label "在保被保险人"@zh .
+
+:Hospital a owl:Class ; rdfs:label "医疗机构"@zh .
+:HospitalLevel a owl:Class ; rdfs:label "医院等级"@zh ;
+    rdfs:comment "二级/三级等法定等级；门禁规则按此判定是否属于合同范围"@zh .
+
+:Disease a owl:Class ; rdfs:label "疾病"@zh ;
+    rdfs:comment "ICD-10 疾病概念。层级由 icdParent 链上溯到章/类目"@zh .
+:Diagnosis a owl:Class ; rdfs:label "诊断"@zh ;
+    rdfs:comment """「某次就诊对某疾病的判定」这一事件，区别于 :Disease 概念本身。
+       这正是 Palantir P1「把身份和观测分开」：Disease 是身份，Diagnosis 是观测"""@zh .
+:MedicalEvent a owl:Class ; rdfs:label "病史事件"@zh ;
+    rdfs:comment "投保前已发生的疾病/就诊记录，既往症回溯的唯一语义入口"@zh .
+:Drug a owl:Class ; rdfs:label "药品"@zh .
+:Procedure a owl:Class ; rdfs:label "诊疗项目"@zh .
+
+# 疾病层级：X 的父级是 Y（ICD 类目上溯）
+:icdParent a owl:ObjectProperty ; rdfs:domain :Disease ; rdfs:range :Disease ;
+    rdfs:label "ICD 父级"@zh ;
+    rdfs:comment "A00.000 → A00 → A；传递性让「检索某某类疾病」自动含全部亚目"@zh .
+
+# 诊断 ↔ 疾病：一次诊断指向一个疾病概念
+:diagnoses a owl:ObjectProperty ; rdfs:domain :Diagnosis ; rdfs:range :Disease ;
+    rdfs:label "诊断为"@zh .
+
+:icdCode a owl:DatatypeProperty ; rdfs:domain :Disease ; rdfs:range xsd:string ;
+    rdfs:label "ICD-10 编码"@zh .
+
+# ICD 层级传递性：上溯「某章/某类目下的全部疾病」
+:icdParent a owl:TransitiveProperty .
+
+# 案件 ↔ 医学实体（把原本只存在 Python 里的链变成可查语义）
+:hasInsured a owl:ObjectProperty ; rdfs:domain :ClaimCase ; rdfs:range :Patient ;
+    rdfs:label "被保险人"@zh .
+:atHospital a owl:ObjectProperty ; rdfs:domain :ClaimCase ; rdfs:range :Hospital ;
+    rdfs:label "就诊医院"@zh .
+:hasDiagnosis a owl:ObjectProperty ; rdfs:domain :ClaimCase ; rdfs:range :Diagnosis ;
+    rdfs:label "本次诊断"@zh .
+:hasMedicalEvent a owl:ObjectProperty ; rdfs:domain :Patient ; rdfs:range :MedicalEvent ;
+    rdfs:label "既往病史"@zh ;
+    rdfs:comment "既往症回溯的唯一语义入口：沿此链找投保前事件，再经 diagnoses 上溯 ICD 类目比对"@zh .
+:eventDiagnosis a owl:ObjectProperty ; rdfs:domain :MedicalEvent ; rdfs:range :Diagnosis ;
+    rdfs:label "病史诊断"@zh .
+:hospitalLevel a owl:ObjectProperty ; rdfs:domain :Hospital ; rdfs:range :HospitalLevel ;
+    rdfs:label "医院等级"@zh .
+:eventDate a owl:DatatypeProperty ; rdfs:domain :MedicalEvent ; rdfs:range xsd:date ;
+    rdfs:label "事件日期"@zh .
+:hospitalIsPublic a owl:DatatypeProperty ; rdfs:domain :Hospital ; rdfs:range xsd:boolean ;
+    rdfs:label "是否公立"@zh .
+:hospitalLevelCode a owl:DatatypeProperty ; rdfs:domain :HospitalLevel ; rdfs:range xsd:string ;
+    rdfs:label "等级代码"@zh ;
+    rdfs:comment "如「三级甲等」「二级」；门禁规则按此判定是否属于合同范围"@zh .
+
+
+# 原子声明的四种核验结论 —— 互斥，OWL 推理机可检出"既正确又错误"的脏结论
+:VerificationOutcome a owl:Class ; rdfs:label "核验结论"@zh .
+:Correct a owl:Class ; rdfs:subClassOf :VerificationOutcome .
+:Wrong a owl:Class ; rdfs:subClassOf :VerificationOutcome .
+:Unsupported a owl:Class ; rdfs:subClassOf :VerificationOutcome ; rdfs:label "无据"@zh .
+:Omitted a owl:Class ; rdfs:subClassOf :VerificationOutcome ; rdfs:label "遗漏"@zh .
+:Correct owl:disjointWith :Wrong , :Unsupported , :Omitted .
+:Wrong owl:disjointWith :Unsupported , :Omitted .
+:Unsupported owl:disjointWith :Omitted .
+
+# 五种中间状态 —— 与核验结论正交，不互斥（一个声明可"待确认"且"不适用"需人工裁定）
+:ReviewState a owl:Class ; rdfs:label "核验中间状态"@zh .
+:Supported a owl:Class ; rdfs:subClassOf :ReviewState .
+:Missing a owl:Class ; rdfs:subClassOf :ReviewState .
+:Conflict a owl:Class ; rdfs:subClassOf :ReviewState .
+:Pending a owl:Class ; rdfs:subClassOf :ReviewState ; rdfs:label "待确认"@zh .
+:NotApplicable a owl:Class ; rdfs:subClassOf :ReviewState .
+
+# 计算口径：两种费用补偿口径 + 津贴 —— 用类表达，推理机可检出同案混用
+:CalculationBasis a owl:Class ; rdfs:label "计算口径"@zh .
+:BasisNetThenRatio a owl:Class ; rdfs:subClassOf :CalculationBasis ;
+    rdfs:label "口径一：总额×比例－已获补偿－免赔"@zh .
+:BasisRatioThenNet a owl:Class ; rdfs:subClassOf :CalculationBasis ;
+    rdfs:label "口径二：(总额－已获补偿)×比例－免赔"@zh .
+:BasisDailyAllowance a owl:Class ; rdfs:subClassOf :CalculationBasis ;
+    rdfs:label "住院津贴：日额×(天数－免赔天数)"@zh .
+:BasisNetThenRatio owl:disjointWith :BasisRatioThenNet , :BasisDailyAllowance .
+:BasisRatioThenNet owl:disjointWith :BasisDailyAllowance .
+
+:Assertion a owl:Class ; rdfs:label "原子声明"@zh ;
+    rdfs:comment "一个主体、一个属性、一个值或条件；核验与溯源的最小粒度"@zh .
+:EvidenceAnchor a owl:Class ; rdfs:label "原文证据锚点"@zh .
+:Snapshot a owl:Class ; rdfs:label "版本快照"@zh .
+:Rule a owl:Class ; rdfs:label "可执行规则"@zh .
+:Tool a owl:Class ; rdfs:label "MCP 确定性工具"@zh .
+
+#######################################################################
+# 二、对象属性
+#######################################################################
+
+:hasBenefit a owl:ObjectProperty ; rdfs:domain :Policy ; rdfs:range :Benefit .
+:hasExclusion a owl:ObjectProperty ; rdfs:domain :Benefit ; rdfs:range :Exclusion .
+:hasCondition a owl:ObjectProperty ; rdfs:domain :Benefit ; rdfs:range :Condition .
+:hasVersion a owl:ObjectProperty ; rdfs:domain :Policy ; rdfs:range :PolicyVersion .
+:governedBy a owl:ObjectProperty ; rdfs:domain :ClaimCase ; rdfs:range :PolicyVersion ;
+    rdfs:comment "按事故时点选中的适用版本，由时态过滤规则写入"@zh .
+:supersedes a owl:ObjectProperty ; rdfs:domain :PolicyVersion ; rdfs:range :PolicyVersion .
+:hasDocument a owl:ObjectProperty ; rdfs:domain :ClaimCase ; rdfs:range :Document .
+:hasItem a owl:ObjectProperty ; rdfs:domain :ClaimNotice ; rdfs:range :ExpenseItem .
+:excludedBy a owl:ObjectProperty ; rdfs:domain :ExpenseItem ; rdfs:range :Exclusion .
+:synonymOf a owl:ObjectProperty , owl:SymmetricProperty , owl:TransitiveProperty ;
+    rdfs:domain :ExpenseItem ; rdfs:range :ExpenseItem ; rdfs:label "同义归类"@zh ;
+    rdfs:comment "西洋参 ≡ 花旗参 ≡ 滋补类中药。传递性让开放列举除外可推导命中"@zh .
+:hasAssertion a owl:ObjectProperty ; rdfs:domain :ClaimCase ; rdfs:range :Assertion .
+:hasOutcome a owl:ObjectProperty ; rdfs:domain :Assertion ; rdfs:range :VerificationOutcome .
+:hasState a owl:ObjectProperty ; rdfs:domain :Assertion ; rdfs:range :ReviewState .
+:anchoredTo a owl:ObjectProperty ; rdfs:domain :Assertion ; rdfs:range :EvidenceAnchor .
+:usesBasis a owl:ObjectProperty ; rdfs:domain :ClaimCase ; rdfs:range :CalculationBasis .
+:computedBy a owl:ObjectProperty ; rdfs:domain :ClaimCase ; rdfs:range :Tool .
+:reviewedBy a owl:ObjectProperty ; rdfs:domain :ClaimCase ; rdfs:range :Adjuster .
+:hasSnapshot a owl:ObjectProperty ; rdfs:domain :ClaimCase ; rdfs:range :Snapshot .
+:dependsOn a owl:ObjectProperty ; rdfs:domain :Snapshot ; rdfs:range :Snapshot ;
+    rdfs:comment "依赖图：上游快照变化 → 只失效下游产物"@zh .
+
+#######################################################################
+# 三、数据属性
+#######################################################################
+
+:hasField a owl:DatatypeProperty ; rdfs:domain :PolicyVersion ; rdfs:range xsd:string ;
+    rdfs:label "核验单元：字段"@zh .
+:hasValue a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "核验单元：值"@zh .
+:hasUnit a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "核验单元：单位"@zh .
+:hasConditionText a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "核验单元：条件"@zh .
+:hasScheme a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "核验单元：方案"@zh .
+:hasSource a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "核验单元：来源"@zh .
+:validFrom a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+:validTo a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+:recordedAt a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+:incidentDate a owl:DatatypeProperty ; rdfs:domain :ClaimCase ; rdfs:range xsd:dateTime .
+:pageNo a owl:DatatypeProperty ; rdfs:domain :EvidenceAnchor ; rdfs:range xsd:integer .
+:coordX a owl:DatatypeProperty ; rdfs:domain :EvidenceAnchor ; rdfs:range xsd:decimal .
+:coordY a owl:DatatypeProperty ; rdfs:domain :EvidenceAnchor ; rdfs:range xsd:decimal .
+:amountCNY a owl:DatatypeProperty ; rdfs:range xsd:decimal .
+:ratio a owl:DatatypeProperty ; rdfs:range xsd:decimal .
+:deductibleCNY a owl:DatatypeProperty ; rdfs:range xsd:decimal .
+:resultStatus a owl:DatatypeProperty ; rdfs:range xsd:string .
+
+# 核验单元的属性分组（SHACL 按此组做必填校验）
+:sevenTupleGroup a owl:DatatypeProperty .
+
+#######################################################################
+# 四、推理规则（OWL 2 DL 可判定的部分）
+#######################################################################
+
+# 规则 A：同义归类 + 除外命中 → 推导该费用项目命中除外责任
+#   若 A synonymOf B，且 B excludedBy E，则 A excludedBy E
+:excludedBy a owl:ObjectProperty ;
+    owl:propertyChainAxiom ( :synonymOf :excludedBy ) .
+
+# 规则 B：案件声明结论为 Wrong/Unsupported → 推导该案件需要人工复核
+:needsHumanReview a owl:ObjectProperty ; rdfs:domain :ClaimCase ; rdfs:range :Adjuster .
+
+# 说明：时态版本选择 v* = argmax{recorded(v) ≤ t_k ∧ valid_from(v) ≤ t_i < valid_to(v)}
+# 属于一阶谓词 + 聚合（argmax），超出 OWL 2 DL 可判定范围。
+# 工程做法：交给 SPARQL 规则层执行（见 src/query.py），不硬塞进推理机。
+# 这正是"知识图谱工程落地"的关键判断：推理机做可判定推理，时态/聚合交给查询层。

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="ClaimGuard logo">
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#102d30" stroke="#34d3b5" stroke-width="2"/>
+  <path d="M32 12 48 18v11c0 10-6.5 16-16 20-9.5-4-16-10-16-20V18l16-6Z" fill="#34d3b5"/>
+  <path d="m23.5 31.5 6 6 11-12" fill="none" stroke="#102d30" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

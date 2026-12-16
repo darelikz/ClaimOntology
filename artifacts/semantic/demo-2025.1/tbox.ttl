@@ -1,0 +1,149 @@
+@prefix cg: <https://claimguard.local/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+cg:Drug a owl:Class ;
+    rdfs:label "药品"@zh .
+
+cg:Insured a owl:Class ;
+    rdfs:label "在保被保险人"@zh .
+
+cg:MedicalEncounter a owl:Class ;
+    rdfs:label "就诊"@zh .
+
+cg:Policy a owl:Class ;
+    rdfs:label "保单"@zh .
+
+cg:Procedure a owl:Class ;
+    rdfs:label "诊疗项目"@zh .
+
+cg:SemanticRelease a owl:Class ;
+    rdfs:label "语义发布"@zh .
+
+cg:amount a owl:DatatypeProperty ;
+    rdfs:domain cg:BillItem ;
+    rdfs:range xsd:decimal .
+
+cg:atHospital a owl:ObjectProperty ;
+    rdfs:domain cg:ClaimCase ;
+    rdfs:range cg:Hospital .
+
+cg:derivedFromRule a owl:ObjectProperty ;
+    rdfs:domain cg:ClaimCase ;
+    rdfs:range cg:Rule .
+
+cg:diagnoses a owl:ObjectProperty ;
+    rdfs:domain cg:Diagnosis ;
+    rdfs:range cg:Disease .
+
+cg:eventDate a owl:DatatypeProperty ;
+    rdfs:domain cg:MedicalEvent ;
+    rdfs:range xsd:date .
+
+cg:eventDiagnosis a owl:ObjectProperty ;
+    rdfs:domain cg:MedicalEvent ;
+    rdfs:range cg:Diagnosis .
+
+cg:governedBy a owl:ObjectProperty ;
+    rdfs:domain cg:ClaimCase ;
+    rdfs:range cg:PolicyVersion .
+
+cg:hasBillItem a owl:ObjectProperty ;
+    rdfs:domain cg:ClaimCase ;
+    rdfs:range cg:BillItem .
+
+cg:hasDiagnosis a owl:ObjectProperty ;
+    rdfs:domain cg:ClaimCase ;
+    rdfs:range cg:Diagnosis .
+
+cg:hasEvidence a owl:ObjectProperty ;
+    rdfs:domain cg:ClaimCase ;
+    rdfs:range cg:EvidenceAnchor .
+
+cg:hasInsured a owl:ObjectProperty ;
+    rdfs:domain cg:ClaimCase ;
+    rdfs:range cg:Patient .
+
+cg:hasMedicalEvent a owl:ObjectProperty ;
+    rdfs:domain cg:Patient ;
+    rdfs:range cg:MedicalEvent .
+
+cg:hospitalIsPublic a owl:DatatypeProperty ;
+    rdfs:domain cg:Hospital ;
+    rdfs:range xsd:boolean .
+
+cg:hospitalLevel a owl:ObjectProperty ;
+    rdfs:domain cg:Hospital ;
+    rdfs:range cg:HospitalLevel .
+
+cg:hospitalLevelCode a owl:DatatypeProperty ;
+    rdfs:domain cg:HospitalLevel ;
+    rdfs:range xsd:string .
+
+cg:icdCode a owl:DatatypeProperty ;
+    rdfs:domain cg:Disease ;
+    rdfs:range xsd:string .
+
+cg:icdParent a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:domain cg:Disease ;
+    rdfs:range cg:Disease .
+
+cg:incidentDate a owl:DatatypeProperty ;
+    rdfs:domain cg:ClaimCase ;
+    rdfs:range xsd:date .
+
+cg:itemCode a owl:DatatypeProperty ;
+    rdfs:domain cg:BillItem ;
+    rdfs:range xsd:string .
+
+cg:policyId a owl:DatatypeProperty ;
+    rdfs:domain cg:ClaimCase ;
+    rdfs:range xsd:string .
+
+cg:supersedes a owl:ObjectProperty ;
+    rdfs:domain cg:PolicyVersion ;
+    rdfs:range cg:PolicyVersion .
+
+cg:totalBilled a owl:DatatypeProperty ;
+    rdfs:domain cg:ClaimCase ;
+    rdfs:range xsd:decimal .
+
+cg:version a owl:DatatypeProperty ;
+    rdfs:domain cg:PolicyVersion ;
+    rdfs:range xsd:string .
+
+cg:EvidenceAnchor a owl:Class ;
+    rdfs:label "证据锚点"@zh .
+
+cg:Rule a owl:Class ;
+    rdfs:label "认证规则"@zh .
+
+cg:HospitalLevel a owl:Class ;
+    rdfs:label "医院等级"@zh .
+
+cg:Patient a owl:Class ;
+    rdfs:label "被保险人"@zh .
+
+cg:BillItem a owl:Class ;
+    rdfs:label "账单项目"@zh .
+
+cg:Diagnosis a owl:Class ;
+    rdfs:label "诊断"@zh .
+
+cg:Hospital a owl:Class ;
+    rdfs:label "医疗机构"@zh .
+
+cg:MedicalEvent a owl:Class ;
+    rdfs:label "病史事件"@zh .
+
+cg:Disease a owl:Class ;
+    rdfs:label "疾病"@zh .
+
+cg:PolicyVersion a owl:Class ;
+    rdfs:label "条款版本"@zh .
+
+cg:ClaimCase a owl:Class ;
+    rdfs:label "理赔案件"@zh .
+

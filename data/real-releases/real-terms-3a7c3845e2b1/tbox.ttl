@@ -1,0 +1,11 @@
+
+<https://claimguard.local/certified#EvidenceAnchor> a <https://claimguard.local/certified#SemanticClass> .
+
+<https://claimguard.local/certified#HumanReview> a <https://claimguard.local/certified#SemanticClass> .
+
+<https://claimguard.local/certified#InsuranceProduct> a <https://claimguard.local/certified#SemanticClass> .
+
+<https://claimguard.local/certified#PolicyVersion> a <https://claimguard.local/certified#SemanticClass> .
+
+<https://claimguard.local/certified#Rule> a <https://claimguard.local/certified#SemanticClass> .
+

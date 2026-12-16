@@ -1,0 +1,215 @@
+{
+  "count": 6,
+  "files": [
+    {
+      "file": "01_CG_624030F7724E_clean_2025/input/documents/policy.pdf",
+      "case_id": "CG_624030F7724E",
+      "scenario": "CLEAN_2025",
+      "case_json": "01_CG_624030F7724E_clean_2025/case_input.json",
+      "synthetic": true
+    },
+    {
+      "file": "01_CG_624030F7724E_clean_2025/input/documents/health_disclosure.pdf",
+      "case_id": "CG_624030F7724E",
+      "scenario": "CLEAN_2025",
+      "case_json": "01_CG_624030F7724E_clean_2025/case_input.json",
+      "synthetic": true
+    },
+    {
+      "file": "01_CG_624030F7724E_clean_2025/input/documents/medical_record.pdf",
+      "case_id": "CG_624030F7724E",
+      "scenario": "CLEAN_2025",
+      "case_json": "01_CG_624030F7724E_clean_2025/case_input.json",
+      "synthetic": true
+    },
+    {
+      "file": "01_CG_624030F7724E_clean_2025/input/documents/bill.pdf",
+      "case_id": "CG_624030F7724E",
+      "scenario": "CLEAN_2025",
+      "case_json": "01_CG_624030F7724E_clean_2025/case_input.json",
+      "synthetic": true
+    },
+    {
+      "file": "01_CG_624030F7724E_clean_2025/input/documents/claim_notice.pdf",
+      "case_id": "CG_624030F7724E",
+      "scenario": "CLEAN_2025",
+      "case_json": "01_CG_624030F7724E_clean_2025/case_input.json",
+      "synthetic": true
+    },
+    {
+      "file": "02_CG_70C7C9E7A884_clean_disclosed_history/input/documents/policy.pdf",
+      "case_id": "CG_70C7C9E7A884",
+      "scenario": "CLEAN_DISCLOSED_HISTORY",
+      "case_json": "02_CG_70C7C9E7A884_clean_disclosed_history/case_input.json",
+      "synthetic": true
+    },
+    {
+      "file": "02_CG_70C7C9E7A884_clean_disclosed_history/input/documents/health_disclosure.pdf",
+      "case_id": "CG_70C7C9E7A884",
+      "scenario": "CLEAN_DISCLOSED_HISTORY",
+      "case_json": "02_CG_70C7C9E7A884_clean_disclosed_history/case_input.json",
+      "synthetic": true
+    },
+    {
+      "file": "02_CG_70C7C9E7A884_clean_disclosed_history/input/documents/medical_record.pdf",
+      "case_id": "CG_70C7C9E7A884",
+      "scenario": "CLEAN_DISCLOSED_HISTORY",
+      "case_json": "02_CG_70C7C9E7A884_clean_disclosed_history/case_input.json",
+      "synthetic": true
+    },
+    {
+      "file": "02_CG_70C7C9E7A884_clean_disclosed_history/input/documents/bill.pdf",
+      "case_id": "CG_70C7C9E7A884",
+      "scenario": "CLEAN_DISCLOSED_HISTORY",
+      "case_json": "02_CG_70C7C9E7A884_clean_disclosed_history/case_input.json",
+      "synthetic": true
+    },
+    {
+      "file": "02_CG_70C7C9E7A884_clean_disclosed_history/input/documents/claim_notice.pdf",
+      "case_id": "CG_70C7C9E7A884",
+      "scenario": "CLEAN_DISCLOSED_HISTORY",
+      "case_json": "02_CG_70C7C9E7A884_clean_disclosed_history/case_input.json",
+      "synthetic": true
+    },
+    {
+      "file": "03_CG_987237511BF3_preexisting_review_missed/input/documents/policy.pdf",
+      "case_id": "CG_987237511BF3",
+      "scenario": "PREEXISTING_REVIEW_MISSED",
+      "case_json": "03_CG_987237511BF3_preexisting_review_missed/case_input.json",
+      "synthetic": true
+    },
+    {
+      "file": "03_CG_987237511BF3_preexisting_review_missed/input/documents/health_disclosure.pdf",
+      "case_id": "CG_987237511BF3",
+      "scenario": "PREEXISTING_REVIEW_MISSED",
+      "case_json": "03_CG_987237511BF3_preexisting_review_missed/case_input.json",
+      "synthetic": true
+    },
+    {
+      "file": "03_CG_987237511BF3_preexisting_review_missed/input/documents/medical_record.pdf",
+      "case_id": "CG_987237511BF3",
+      "scenario": "PREEXISTING_REVIEW_MISSED",
+      "case_json": "03_CG_987237511BF3_preexisting_review_missed/case_input.json",
+      "synthetic": true
+    },
+    {
+      "file": "03_CG_987237511BF3_preexisting_review_missed/input/documents/bill.pdf",
+      "case_id": "CG_987237511BF3",
+      "scenario": "PREEXISTING_REVIEW_MISSED",
+      "case_json": "03_CG_987237511BF3_preexisting_review_missed/case_input.json",
+      "synthetic": true
+    },
+    {
+      "file": "03_CG_987237511BF3_preexisting_review_missed/input/documents/claim_notice.pdf",
+      "case_id": "CG_987237511BF3",
+      "scenario": "PREEXISTING_REVIEW_MISSED",
+      "case_json": "03_CG_987237511BF3_preexisting_review_missed/case_input.json",
+      "synthetic": true
+    },
+    {
+      "file": "04_CG_1A4F3E7EE5A7_non_disclosure_missed/input/documents/policy.pdf",
+      "case_id": "CG_1A4F3E7EE5A7",
+      "scenario": "NON_DISCLOSURE_MISSED",
+      "case_json": "04_CG_1A4F3E7EE5A7_non_disclosure_missed/case_input.json",
+      "synthetic": true
+    },
+    {
+      "file": "04_CG_1A4F3E7EE5A7_non_disclosure_missed/input/documents/health_disclosure.pdf",
+      "case_id": "CG_1A4F3E7EE5A7",
+      "scenario": "NON_DISCLOSURE_MISSED",
+      "case_json": "04_CG_1A4F3E7EE5A7_non_disclosure_missed/case_input.json",
+      "synthetic": true
+    },
+    {
+      "file": "04_CG_1A4F3E7EE5A7_non_disclosure_missed/input/documents/medical_record.pdf",
+      "case_id": "CG_1A4F3E7EE5A7",
+      "scenario": "NON_DISCLOSURE_MISSED",
+      "case_json": "04_CG_1A4F3E7EE5A7_non_disclosure_missed/case_input.json",
+      "synthetic": true
+    },
+    {
+      "file": "04_CG_1A4F3E7EE5A7_non_disclosure_missed/input/documents/bill.pdf",
+      "case_id": "CG_1A4F3E7EE5A7",
+      "scenario": "NON_DISCLOSURE_MISSED",
+      "case_json": "04_CG_1A4F3E7EE5A7_non_disclosure_missed/case_input.json",
+      "synthetic": true
+    },
+    {
+      "file": "04_CG_1A4F3E7EE5A7_non_disclosure_missed/input/documents/claim_notice.pdf",
+      "case_id": "CG_1A4F3E7EE5A7",
+      "scenario": "NON_DISCLOSURE_MISSED",
+      "case_json": "04_CG_1A4F3E7EE5A7_non_disclosure_missed/case_input.json",
+      "synthetic": true
+    },
+    {
+      "file": "05_CG_83BB7AE15EE6_private_hospital_overridden/input/documents/policy.pdf",
+      "case_id": "CG_83BB7AE15EE6",
+      "scenario": "PRIVATE_HOSPITAL_OVERRIDDEN",
+      "case_json": "05_CG_83BB7AE15EE6_private_hospital_overridden/case_input.json",
+      "synthetic": true
+    },
+    {
+      "file": "05_CG_83BB7AE15EE6_private_hospital_overridden/input/documents/health_disclosure.pdf",
+      "case_id": "CG_83BB7AE15EE6",
+      "scenario": "PRIVATE_HOSPITAL_OVERRIDDEN",
+      "case_json": "05_CG_83BB7AE15EE6_private_hospital_overridden/case_input.json",
+      "synthetic": true
+    },
+    {
+      "file": "05_CG_83BB7AE15EE6_private_hospital_overridden/input/documents/medical_record.pdf",
+      "case_id": "CG_83BB7AE15EE6",
+      "scenario": "PRIVATE_HOSPITAL_OVERRIDDEN",
+      "case_json": "05_CG_83BB7AE15EE6_private_hospital_overridden/case_input.json",
+      "synthetic": true
+    },
+    {
+      "file": "05_CG_83BB7AE15EE6_private_hospital_overridden/input/documents/bill.pdf",
+      "case_id": "CG_83BB7AE15EE6",
+      "scenario": "PRIVATE_HOSPITAL_OVERRIDDEN",
+      "case_json": "05_CG_83BB7AE15EE6_private_hospital_overridden/case_input.json",
+      "synthetic": true
+    },
+    {
+      "file": "05_CG_83BB7AE15EE6_private_hospital_overridden/input/documents/claim_notice.pdf",
+      "case_id": "CG_83BB7AE15EE6",
+      "scenario": "PRIVATE_HOSPITAL_OVERRIDDEN",
+      "case_json": "05_CG_83BB7AE15EE6_private_hospital_overridden/case_input.json",
+      "synthetic": true
+    },
+    {
+      "file": "06_CG_B73D04FF84B2_required_document_missing/input/documents/policy.pdf",
+      "case_id": "CG_B73D04FF84B2",
+      "scenario": "REQUIRED_DOCUMENT_MISSING",
+      "case_json": "06_CG_B73D04FF84B2_required_document_missing/case_input.json",
+      "synthetic": true
+    },
+    {
+      "file": "06_CG_B73D04FF84B2_required_document_missing/input/documents/health_disclosure.pdf",
+      "case_id": "CG_B73D04FF84B2",
+      "scenario": "REQUIRED_DOCUMENT_MISSING",
+      "case_json": "06_CG_B73D04FF84B2_required_document_missing/case_input.json",
+      "synthetic": true
+    },
+    {
+      "file": "06_CG_B73D04FF84B2_required_document_missing/input/documents/medical_record.pdf",
+      "case_id": "CG_B73D04FF84B2",
+      "scenario": "REQUIRED_DOCUMENT_MISSING",
+      "case_json": "06_CG_B73D04FF84B2_required_document_missing/case_input.json",
+      "synthetic": true
+    },
+    {
+      "file": "06_CG_B73D04FF84B2_required_document_missing/input/documents/bill.pdf",
+      "case_id": "CG_B73D04FF84B2",
+      "scenario": "REQUIRED_DOCUMENT_MISSING",
+      "case_json": "06_CG_B73D04FF84B2_required_document_missing/case_input.json",
+      "synthetic": true
+    },
+    {
+      "file": "06_CG_B73D04FF84B2_required_document_missing/input/documents/claim_notice.pdf",
+      "case_id": "CG_B73D04FF84B2",
+      "scenario": "REQUIRED_DOCUMENT_MISSING",
+      "case_json": "06_CG_B73D04FF84B2_required_document_missing/case_input.json",
+      "synthetic": true
+    }
+  ]
+}

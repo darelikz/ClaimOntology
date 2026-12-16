@@ -1,0 +1,197 @@
+{
+  "bill": {
+    "bill_id": "BILL_CG_516F62D8672D",
+    "currency": "CNY",
+    "items": [
+      {
+        "amount": "1104.00",
+        "category": "床位",
+        "contract_eligible": true,
+        "exclusion_reason": "",
+        "item_code": "DEMO_BED",
+        "name": "普通床位费",
+        "quantity": "8",
+        "unit_price": "138.00"
+      },
+      {
+        "amount": "5520.00",
+        "category": "检查",
+        "contract_eligible": true,
+        "exclusion_reason": "",
+        "item_code": "DEMO_EXAM",
+        "name": "检查化验费",
+        "quantity": "1",
+        "unit_price": "5520.00"
+      },
+      {
+        "amount": "13800.00",
+        "category": "治疗",
+        "contract_eligible": true,
+        "exclusion_reason": "",
+        "item_code": "DEMO_TREAT",
+        "name": "治疗费",
+        "quantity": "1",
+        "unit_price": "13800.00"
+      },
+      {
+        "amount": "1840.00",
+        "category": "药品",
+        "contract_eligible": true,
+        "exclusion_reason": "",
+        "item_code": "DEMO_MED",
+        "name": "常规药品费",
+        "quantity": "1",
+        "unit_price": "1840.00"
+      },
+      {
+        "amount": "736.00",
+        "category": "非医疗费用",
+        "contract_eligible": false,
+        "exclusion_reason": "演示合同：非医疗陪护费用除外",
+        "item_code": "DEMO_COMPANION",
+        "name": "陪护费",
+        "quantity": "8",
+        "unit_price": "92.00"
+      },
+      {
+        "amount": "3220.00",
+        "category": "中药饮片",
+        "contract_eligible": false,
+        "exclusion_reason": "演示合同：滋补类药品除外",
+        "item_code": "DEMO_TONIC",
+        "name": "滋补类中药",
+        "quantity": "1",
+        "unit_price": "3220.00"
+      }
+    ],
+    "price_source": "project_defined_synthetic_prices_not_market_rates",
+    "reported_total": "26220.00"
+  },
+  "case_id": "CG_516F62D8672D",
+  "claim_notice": {
+    "applied_deductible": "0.00",
+    "applied_ratio": "1.0",
+    "approved_amount": "0.00",
+    "case_id": "CG_516F62D8672D",
+    "claim_id": "CLM_CG_516F62D8672D",
+    "claimed_amount": "26220.00",
+    "decision": "REJECTED_HOSPITAL_INELIGIBLE",
+    "deductions": [],
+    "rationale": "依据real-terms-3a7c3845e2b1及演示除外规则生成；金额可追溯至逐步理算记录。"
+  },
+  "contract": {
+    "annual_deductible": "10000",
+    "annual_limit": "2000000",
+    "certified_real_terms": true,
+    "contract_id": "CG_PINGAN_CERTIFIED",
+    "eligible_hospital_text": "二级以上（含二级） 公立医院 普通部（认证发布 real-terms-3a7c3845e2b1）",
+    "preexisting_requires_review": true,
+    "reimbursement_ratio": "1.0",
+    "source_clause": "real-terms-3a7c3845e2b1",
+    "synthetic_demo": true,
+    "valid_from": "2025-01-01",
+    "valid_to": "2025-12-31",
+    "version": "real-terms-3a7c3845e2b1",
+    "waiting_period_days": 90
+  },
+  "health_disclosure": {
+    "disclosure_id": "HD_CG_516F62D8672D",
+    "questions": [
+      {
+        "answer": false,
+        "answered_at": "2023-12-27",
+        "diagnosis_code_prefixes": [
+          "E04",
+          "C73"
+        ],
+        "keywords": [
+          "甲状腺"
+        ],
+        "lookback_days": 730,
+        "question_id": "HD_Q_THYROID",
+        "question_text": "过去两年内是否因甲状腺结节或甲状腺恶性肿瘤就诊、检查或治疗？（演示问题）",
+        "question_version": "CG_HD_V1"
+      },
+      {
+        "answer": false,
+        "answered_at": "2023-12-27",
+        "diagnosis_code_prefixes": [
+          "E10",
+          "E11",
+          "I10"
+        ],
+        "keywords": [
+          "糖尿病",
+          "高血压"
+        ],
+        "lookback_days": null,
+        "question_id": "HD_Q_METABOLIC",
+        "question_text": "投保前是否已确诊糖尿病或高血压？（演示问题）",
+        "question_version": "CG_HD_V1"
+      }
+    ]
+  },
+  "hospital": {
+    "department": "特需部",
+    "hospital_id": "HOSP_SYN_05",
+    "is_public": true,
+    "level": "三级甲等",
+    "name": "演示公立医院5号",
+    "qualification_valid": true,
+    "source": "claimguard_synthetic_provider"
+  },
+  "hospitalization": {
+    "admission_date": "2024-06-29",
+    "discharge_date": "2024-07-07",
+    "encounter_id": "ENC_CG_516F62D8672D",
+    "history_notes": "合成病历摘要：陈旧性桡骨骨折",
+    "present_documents": [
+      "discharge_summary",
+      "itemized_bill",
+      "medical_record"
+    ],
+    "primary_diagnosis_code": "J18.900",
+    "primary_diagnosis_text": "肺炎"
+  },
+  "patient": {
+    "birth_date": "1984-10-10",
+    "display_name": "合成患者ECEB0A",
+    "gender": "unknown",
+    "patient_id": "PAT_CG_516F62D8672D",
+    "pre_policy_history": [
+      {
+        "diagnosis_code": "S52.500",
+        "diagnosis_text": "陈旧性桡骨骨折",
+        "event_date": "2018-12-28",
+        "event_id": "HIST_FRACTURE_001",
+        "evidence_type": "synthetic_structured_history",
+        "keywords": [
+          "骨折"
+        ],
+        "recorded_at": "2018-12-28",
+        "source": "claimguard_builtin_synthetic"
+      }
+    ],
+    "source": "claimguard_builtin_synthetic",
+    "synthetic": true
+  },
+  "policy": {
+    "annual_deductible": "10000",
+    "annual_limit": "2000000",
+    "application_date": "2023-12-27",
+    "contract_version": "real-terms-3a7c3845e2b1",
+    "effective_date": "2024-01-01",
+    "endorsements": [],
+    "expiry_date": "2024-12-31",
+    "policy_id": "POL_CG_516F62D8672D",
+    "prior_paid_amount": "0.00",
+    "reimbursement_ratio": "1.0",
+    "source_clause": "real-terms-3a7c3845e2b1"
+  },
+  "scenario": "BLINDED",
+  "seed": null,
+  "source_notes": [
+    "某安 e生保参数口径合成案件；全部内容为项目自编，不代表真实理赔决定。"
+  ],
+  "synthetic_demo": true
+}

@@ -1,0 +1,68 @@
+{
+  "bill_id": "BILL_CG_C1A4942B4442",
+  "currency": "CNY",
+  "items": [
+    {
+      "amount": "1380.00",
+      "category": "床位",
+      "contract_eligible": true,
+      "exclusion_reason": "",
+      "item_code": "DEMO_BED",
+      "name": "普通床位费",
+      "quantity": "8",
+      "unit_price": "172.50"
+    },
+    {
+      "amount": "6900.00",
+      "category": "检查",
+      "contract_eligible": true,
+      "exclusion_reason": "",
+      "item_code": "DEMO_EXAM",
+      "name": "检查化验费",
+      "quantity": "1",
+      "unit_price": "6900.00"
+    },
+    {
+      "amount": "17250.00",
+      "category": "治疗",
+      "contract_eligible": true,
+      "exclusion_reason": "",
+      "item_code": "DEMO_TREAT",
+      "name": "治疗费",
+      "quantity": "1",
+      "unit_price": "17250.00"
+    },
+    {
+      "amount": "2300.00",
+      "category": "药品",
+      "contract_eligible": true,
+      "exclusion_reason": "",
+      "item_code": "DEMO_MED",
+      "name": "常规药品费",
+      "quantity": "1",
+      "unit_price": "2300.00"
+    },
+    {
+      "amount": "920.00",
+      "category": "非医疗费用",
+      "contract_eligible": false,
+      "exclusion_reason": "演示合同：非医疗陪护费用除外",
+      "item_code": "DEMO_COMPANION",
+      "name": "陪护费",
+      "quantity": "8",
+      "unit_price": "115.00"
+    },
+    {
+      "amount": "4025.00",
+      "category": "中药饮片",
+      "contract_eligible": false,
+      "exclusion_reason": "演示合同：滋补类药品除外",
+      "item_code": "DEMO_TONIC",
+      "name": "滋补类中药",
+      "quantity": "1",
+      "unit_price": "4025.00"
+    }
+  ],
+  "price_source": "project_defined_synthetic_prices_not_market_rates",
+  "reported_total": "32775.00"
+}

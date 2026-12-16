@@ -1,0 +1,11 @@
+{
+  "applied_deductible": "0.00",
+  "applied_ratio": "1.0",
+  "approved_amount": "0.00",
+  "case_id": "CG_8714152B1A62",
+  "claim_id": "CLM_CG_8714152B1A62",
+  "claimed_amount": "29640.00",
+  "decision": "PENDING_PREEXISTING_REVIEW",
+  "deductions": [],
+  "rationale": "依据real-terms-3a7c3845e2b1及演示除外规则生成；金额可追溯至逐步理算记录。"
+}

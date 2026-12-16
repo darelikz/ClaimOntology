@@ -1,0 +1,110 @@
+[
+  {
+    "rule_id": "RULE-PINGAN-WAITING_PERIOD",
+    "document_id": "pingan",
+    "rule_type": "waiting_period",
+    "normalized_value": "{\"days\":90,\"exceptions\":[\"意外伤害\",\"保证续保期间内按约定完成续保\"]}",
+    "exact_source_text": "等待期 90天",
+    "source_page": 15,
+    "source_bbox": [
+      152.18,
+      540.14104,
+      431.86,
+      550.70104
+    ],
+    "source_sha256": "2803e18ca64d2fb3af3987d1d33ba8ba48989e081141b6f3113c193366b5cd86",
+    "reviewer": "审核员1",
+    "review_date": "2026-12-14",
+    "execution_status": "not_executable_until_operational_certification"
+  },
+  {
+    "rule_id": "RULE-PINGAN-HOSPITAL_SCOPE",
+    "document_id": "pingan",
+    "rule_type": "hospital_scope",
+    "normalized_value": "{\"region\":\"中国大陆（不含港澳台）\",\"level\":\"二级以上（含二级）\",\"ownership\":\"公立医院\",\"department\":\"普通部\",\"excluded_departments\":[\"特需部\",\"VIP部\",\"国际部\",\"国际医疗中心\"],\"excluded_institutions\":[\"疗养院\",\"护理院\",\"康复机构\",\"戒酒或戒毒中心\",\"精神心理治疗中心\",\"联合医院或联合病房\"]}",
+    "exact_source_text": "医院范围 二级以上（含二级）公立医院普通部",
+    "source_page": 15,
+    "source_bbox": [
+      146.9,
+      574.22104,
+      504.21304,
+      584.78104
+    ],
+    "source_sha256": "2803e18ca64d2fb3af3987d1d33ba8ba48989e081141b6f3113c193366b5cd86",
+    "reviewer": "审核员1",
+    "review_date": "2026-12-14",
+    "execution_status": "not_executable_until_operational_certification"
+  },
+  {
+    "rule_id": "RULE-PINGAN-DEDUCTIBLE",
+    "document_id": "pingan",
+    "rule_type": "deductible",
+    "normalized_value": "{\"amount\":10000,\"currency\":\"CNY\",\"period\":\"保险期间\",\"scope\":\"单一被保险人\",\"basic_medical_insurance_offset\":false}",
+    "exact_source_text": "年免赔额 1万",
+    "source_page": 15,
+    "source_bbox": [
+      146.9,
+      557.18104,
+      429.22,
+      567.74104
+    ],
+    "source_sha256": "2803e18ca64d2fb3af3987d1d33ba8ba48989e081141b6f3113c193366b5cd86",
+    "reviewer": "审核员1",
+    "review_date": "2026-12-14",
+    "execution_status": "not_executable_until_operational_certification"
+  },
+  {
+    "rule_id": "RULE-PINGAN-REIMBURSEMENT_RATIO",
+    "document_id": "pingan",
+    "rule_type": "reimbursement_ratio",
+    "normalized_value": "{\"default\":1.0,\"basic_medical_insurance_penalty\":0.6}",
+    "exact_source_text": "100%赔付（基本医疗保险罚则60%）",
+    "source_page": 15,
+    "source_bbox": [
+      337.27,
+      500.78104,
+      502.78,
+      511.34104
+    ],
+    "source_sha256": "2803e18ca64d2fb3af3987d1d33ba8ba48989e081141b6f3113c193366b5cd86",
+    "reviewer": "审核员1",
+    "review_date": "2026-12-14",
+    "execution_status": "not_executable_until_operational_certification"
+  },
+  {
+    "rule_id": "RULE-PINGAN-ANNUAL_LIMIT",
+    "document_id": "pingan",
+    "rule_type": "annual_limit",
+    "normalized_value": "{\"guaranteed_renewal_period\":8000000,\"general\":2000000,\"specified_disease\":2000000,\"unit\":\"CNY\",\"scope\":\"分项限额\"}",
+    "exact_source_text": "保证续保期间内赔付限额 800万",
+    "source_page": 15,
+    "source_bbox": [
+      110.06,
+      710.21104,
+      434.5,
+      720.77104
+    ],
+    "source_sha256": "2803e18ca64d2fb3af3987d1d33ba8ba48989e081141b6f3113c193366b5cd86",
+    "reviewer": "审核员1",
+    "review_date": "2026-12-14",
+    "execution_status": "not_executable_until_operational_certification"
+  },
+  {
+    "rule_id": "RULE-PINGAN-EXCLUSIONS",
+    "document_id": "pingan",
+    "rule_type": "exclusions",
+    "normalized_value": "{\"event_exclusion_groups\":18,\"expense_exclusion_groups\":8,\"includes\":[\"故意行为及违法犯罪\",\"高风险活动\",\"既往症及特别约定除外疾病\",\"精神和行为障碍治疗\",\"美容整形及非功能性治疗\",\"生育及不孕不育相关\",\"牙科口腔科\",\"实验性治疗\",\"非医嘱治疗或购药\",\"非医院实施或收费\",\"未经批准治疗或药品\",\"康复治疗\",\"中草药及泡制酒制剂\",\"基因疗法和细胞免疫疗法\",\"部分人工器官\",\"非一次性及非处方医疗器械\"]}",
+    "exact_source_text": "3.1 责任免除 1 . 因 下 列 情 形 之 一 导 致 被 保 险 人 接 受 本 主 险 合 同 保 险 责 任 范 围 内 的 就医",
+    "source_page": 8,
+    "source_bbox": [
+      70.224,
+      394.92104,
+      536.57,
+      405.60103999999995
+    ],
+    "source_sha256": "2803e18ca64d2fb3af3987d1d33ba8ba48989e081141b6f3113c193366b5cd86",
+    "reviewer": "审核员1",
+    "review_date": "2026-12-14",
+    "execution_status": "not_executable_until_operational_certification"
+  }
+]

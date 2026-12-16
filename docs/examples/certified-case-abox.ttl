@@ -1,0 +1,97 @@
+@prefix cg: <https://claimguard.local/ontology#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://claimguard.local/ontology#case/CG_535132E80EF3> a cg:ClaimCase ;
+    cg:atHospital <https://claimguard.local/ontology#hospital/HOSP_SYN_04> ;
+    cg:governedBy <https://claimguard.local/ontology#contract/real-terms-3a7c3845e2b1> ;
+    cg:hasBillItem <https://claimguard.local/ontology#case/CG_535132E80EF3/bill/DEMO_BED>,
+        <https://claimguard.local/ontology#case/CG_535132E80EF3/bill/DEMO_COMPANION>,
+        <https://claimguard.local/ontology#case/CG_535132E80EF3/bill/DEMO_EXAM>,
+        <https://claimguard.local/ontology#case/CG_535132E80EF3/bill/DEMO_MED>,
+        <https://claimguard.local/ontology#case/CG_535132E80EF3/bill/DEMO_TONIC>,
+        <https://claimguard.local/ontology#case/CG_535132E80EF3/bill/DEMO_TREAT> ;
+    cg:hasDiagnosis <https://claimguard.local/ontology#case/CG_535132E80EF3/diagnosis/primary> ;
+    cg:hasInsured <https://claimguard.local/ontology#case/CG_535132E80EF3/patient/PAT_CG_535132E80EF3> ;
+    cg:incidentDate "2024-06-29"^^xsd:date ;
+    cg:policyId "POL_CG_535132E80EF3" ;
+    cg:totalBilled 24795.00 .
+
+<https://claimguard.local/ontology#case/CG_535132E80EF3/bill/DEMO_BED> a cg:BillItem ;
+    cg:amount 1044.00 ;
+    cg:itemCode "DEMO_BED" .
+
+<https://claimguard.local/ontology#case/CG_535132E80EF3/bill/DEMO_COMPANION> a cg:BillItem ;
+    cg:amount 696.00 ;
+    cg:itemCode "DEMO_COMPANION" .
+
+<https://claimguard.local/ontology#case/CG_535132E80EF3/bill/DEMO_EXAM> a cg:BillItem ;
+    cg:amount 5220.00 ;
+    cg:itemCode "DEMO_EXAM" .
+
+<https://claimguard.local/ontology#case/CG_535132E80EF3/bill/DEMO_MED> a cg:BillItem ;
+    cg:amount 1740.00 ;
+    cg:itemCode "DEMO_MED" .
+
+<https://claimguard.local/ontology#case/CG_535132E80EF3/bill/DEMO_TONIC> a cg:BillItem ;
+    cg:amount 3045.00 ;
+    cg:itemCode "DEMO_TONIC" .
+
+<https://claimguard.local/ontology#case/CG_535132E80EF3/bill/DEMO_TREAT> a cg:BillItem ;
+    cg:amount 13050.00 ;
+    cg:itemCode "DEMO_TREAT" .
+
+<https://claimguard.local/ontology#case/CG_535132E80EF3/diagnosis/history-HIST_FRACTURE_001> a cg:Diagnosis ;
+    cg:diagnoses <https://claimguard.local/ontology#disease/S52.500> .
+
+<https://claimguard.local/ontology#case/CG_535132E80EF3/diagnosis/primary> a cg:Diagnosis ;
+    cg:diagnoses <https://claimguard.local/ontology#disease/J18.900> .
+
+<https://claimguard.local/ontology#case/CG_535132E80EF3/medicalEvent/HIST_FRACTURE_001> a cg:MedicalEvent ;
+    rdfs:label "陈旧性桡骨骨折"@zh ;
+    cg:eventDate "2018-12-28"^^xsd:date ;
+    cg:eventDiagnosis <https://claimguard.local/ontology#case/CG_535132E80EF3/diagnosis/history-HIST_FRACTURE_001> .
+
+<https://claimguard.local/ontology#case/CG_535132E80EF3/patient/PAT_CG_535132E80EF3> a cg:Insured ;
+    rdfs:label "合成患者BE8BB0"@zh ;
+    cg:hasMedicalEvent <https://claimguard.local/ontology#case/CG_535132E80EF3/medicalEvent/HIST_FRACTURE_001> .
+
+<https://claimguard.local/ontology#contract/real-terms-3a7c3845e2b1> a cg:PolicyVersion ;
+    cg:version "real-terms-3a7c3845e2b1" .
+
+<https://claimguard.local/ontology#disease/J> a cg:Disease ;
+    rdfs:label "ICD-10 类目 J"@zh ;
+    cg:icdCode "J" .
+
+<https://claimguard.local/ontology#disease/J18> a cg:Disease ;
+    rdfs:label "ICD-10 类目 J18"@zh ;
+    cg:icdCode "J18" ;
+    cg:icdParent <https://claimguard.local/ontology#disease/J> .
+
+<https://claimguard.local/ontology#disease/J18.900> a cg:Disease ;
+    rdfs:label "肺炎"@zh ;
+    cg:icdCode "J18.900" ;
+    cg:icdParent <https://claimguard.local/ontology#disease/J18> .
+
+<https://claimguard.local/ontology#disease/S> a cg:Disease ;
+    rdfs:label "ICD-10 类目 S"@zh ;
+    cg:icdCode "S" .
+
+<https://claimguard.local/ontology#disease/S52> a cg:Disease ;
+    rdfs:label "ICD-10 类目 S52"@zh ;
+    cg:icdCode "S52" ;
+    cg:icdParent <https://claimguard.local/ontology#disease/S> .
+
+<https://claimguard.local/ontology#disease/S52.500> a cg:Disease ;
+    rdfs:label "陈旧性桡骨骨折"@zh ;
+    cg:icdCode "S52.500" ;
+    cg:icdParent <https://claimguard.local/ontology#disease/S52> .
+
+<https://claimguard.local/ontology#hospital/HOSP_SYN_04> a cg:Hospital ;
+    rdfs:label "演示公立医院4号"@zh ;
+    cg:hospitalIsPublic true ;
+    cg:hospitalLevel <https://claimguard.local/ontology#hospitalLevel/三级甲等> .
+
+<https://claimguard.local/ontology#hospitalLevel/三级甲等> a cg:HospitalLevel ;
+    cg:hospitalLevelCode "三级甲等" .
+

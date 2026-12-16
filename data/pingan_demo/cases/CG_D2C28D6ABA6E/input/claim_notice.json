@@ -1,0 +1,11 @@
+{
+  "applied_deductible": "0.00",
+  "applied_ratio": "1.0",
+  "approved_amount": "0.00",
+  "case_id": "CG_D2C28D6ABA6E",
+  "claim_id": "CLM_CG_D2C28D6ABA6E",
+  "claimed_amount": "27360.00",
+  "decision": "REJECTED_WAITING_PERIOD",
+  "deductions": [],
+  "rationale": "依据real-terms-3a7c3845e2b1及演示除外规则生成；金额可追溯至逐步理算记录。"
+}

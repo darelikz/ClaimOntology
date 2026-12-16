@@ -1,0 +1,29 @@
+# Local-only raw data and generated artifacts (not redistributed)
+download/
+data/private/
+data/catalog/
+build/
+.env
+*.key
+*.pem
+
+# Local working archives (never publish)
+interviews_archive/
+docs/private/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+.venv/
+.venv*/
+
+# Local databases / caches
+*.sqlite3
+*.sqlite3-journal
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/

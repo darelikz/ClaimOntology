@@ -1,0 +1,11 @@
+{
+  "applied_deductible": "0.00",
+  "applied_ratio": "1.0",
+  "approved_amount": "0.00",
+  "case_id": "CG_85A207840026",
+  "claim_id": "CLM_CG_85A207840026",
+  "claimed_amount": "26505.00",
+  "decision": "PENDING_UNDERWRITING_REVIEW",
+  "deductions": [],
+  "rationale": "依据real-terms-3a7c3845e2b1及演示除外规则生成；金额可追溯至逐步理算记录。"
+}

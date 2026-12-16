@@ -1,0 +1,49 @@
+@prefix cg: <https://claimguard.local/ontology#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+cg:ClaimCaseShape a sh:NodeShape ;
+    sh:property [ sh:maxCount 1 ;
+            sh:message "案件必须绑定唯一合同版本" ;
+            sh:minCount 1 ;
+            sh:path cg:governedBy ],
+        [ sh:datatype xsd:date ;
+            sh:message "缺少事故日期" ;
+            sh:minCount 1 ;
+            sh:path cg:incidentDate ],
+        [ sh:message "缺少保单号" ;
+            sh:minCount 1 ;
+            sh:path cg:policyId ],
+        [ sh:datatype xsd:decimal ;
+            sh:message "账单金额必须为decimal" ;
+            sh:minCount 1 ;
+            sh:path cg:totalBilled ],
+        [ sh:maxCount 1 ;
+            sh:message "案件必须绑定唯一被保险人" ;
+            sh:minCount 1 ;
+            sh:path cg:hasInsured ],
+        [ sh:message "缺少主要诊断，不得出具核赔结论" ;
+            sh:minCount 1 ;
+            sh:path cg:hasDiagnosis ] ;
+    sh:targetClass cg:ClaimCase .
+
+cg:DiagnosisShape a sh:NodeShape ;
+    sh:property [ sh:maxCount 1 ;
+            sh:message "诊断必须且只能指向一个疾病概念" ;
+            sh:minCount 1 ;
+            sh:path cg:diagnoses ] ;
+    sh:targetClass cg:Diagnosis .
+
+cg:DiseaseShape a sh:NodeShape ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:message "疾病必须携带 ICD-10 编码" ;
+            sh:minCount 1 ;
+            sh:path cg:icdCode ] ;
+    sh:targetClass cg:Disease .
+
+cg:HospitalShape a sh:NodeShape ;
+    sh:property [ sh:message "医院必须绑定等级，否则无法判定是否在合同范围内" ;
+            sh:minCount 1 ;
+            sh:path cg:hospitalLevel ] ;
+    sh:targetClass cg:Hospital .
+

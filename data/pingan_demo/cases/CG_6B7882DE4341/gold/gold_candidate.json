@@ -1,0 +1,42 @@
+{
+  "case_id": "CG_6B7882DE4341",
+  "contract_parameters": {
+    "annual_deductible": "10000",
+    "annual_limit": "2000000",
+    "eligible_hospital_text": "二级以上（含二级） 公立医院 普通部（认证发布 real-terms-3a7c3845e2b1）",
+    "reimbursement_ratio": "1.0",
+    "waiting_period_days": 90
+  },
+  "gold_status": "candidate_pending_human_confirmation",
+  "human_confirmed": false,
+  "note": "候选金标准由参考理算器生成，只供人工逐案确认；确认前不得用于准确率报告。",
+  "reference_adjudication": {
+    "calculation_steps": [
+      {
+        "action": "REJECTED_INACTIVE_POLICY",
+        "details": {
+          "reason": "就诊日不在保单有效期内"
+        },
+        "input_amount": "24795.00",
+        "output_amount": "0.00",
+        "rule_id": "real-terms-3a7c3845e2b1",
+        "step": 1
+      }
+    ],
+    "deductible_applied": "0.00",
+    "deductions": [],
+    "eligible_amount": "0.00",
+    "payable_amount": "0.00",
+    "ratio_applied": "1.0",
+    "remaining_limit": "2000000.00",
+    "review_reasons": [
+      "就诊日不在保单有效期内"
+    ],
+    "rule_references": [
+      "real-terms-3a7c3845e2b1"
+    ],
+    "status": "REJECTED_INACTIVE_POLICY",
+    "total_billed": "24795.00"
+  },
+  "release_id": "real-terms-3a7c3845e2b1"
+}

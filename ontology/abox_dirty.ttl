@@ -1,0 +1,38 @@
+@prefix : <https://claimguard.local/ontology#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# ============================================================
+# 故意注入的脏数据（仅用于演示拦截，不参与正常推理）
+# 三条对应原方案的三个真实风险：
+#   1) 核验单元缺失 → 对应"未通过准入的知识不进入检索"
+#   2) 歧义命中 → 对应"受保人年龄"误读为"保单年度"
+#   3) 同一声明两个结论 → SHACL 形状拦截 + OWL disjoint 推理冲突
+# ============================================================
+
+:V_BAD a :PolicyVersion ; rdfs:label "脏数据：缺单位与来源"@zh ;
+    :hasField "等待期" ; :hasValue "90" ;
+    :hasConditionText "等待期内因疾病出险不给付" ;
+    :hasScheme "方案A" ;
+    :validFrom "2024-01-01T00:00:00"^^xsd:dateTime ;
+    :validTo   "2099-12-31T23:59:59"^^xsd:dateTime .
+
+:V_AMBIG a :PolicyVersion ; rdfs:label "脏数据：歧义命中"@zh ;
+    :hasField "受保人年龄" ; :hasValue "保单年度75/80" ;
+    :hasUnit "岁" ;
+    :hasConditionText "年龄限制" ;
+    :hasScheme "方案A" ;
+    :hasSource "产品条款V2024 P14" ;
+    :validFrom "2024-01-01T00:00:00"^^xsd:dateTime ;
+    :validTo   "2099-12-31T23:59:59"^^xsd:dateTime ;
+    :recordedAt "2024-01-01T00:00:00"^^xsd:dateTime .
+
+:S001 :hasAssertion :AS_BAD .
+# 注意：要让 OWL disjointWith 真正触发，个体必须同时是两个互斥类的成员。
+# 仅写 :hasOutcome :Correct, :Wrong 只是属性取值，推理机不会判冲突——
+# 这是本体建模的常见坑，SHACL 的形状约束才负责拦这种属性基数错误。
+:AS_BAD a :Assertion , :Correct , :Wrong ; rdfs:label "脏数据：一个声明两个结论"@zh ;
+    :hasField "年度限额" ; :hasValue "200万元" ;
+    :hasOutcome :Correct , :Wrong ;
+    :hasState :Conflict ;
+    :anchoredTo :EV_P15 .

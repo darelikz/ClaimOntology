@@ -1,0 +1,387 @@
+{
+  "started_at": "2026-12-15T08:03:02.689756+00:00",
+  "config": {
+    "schema_version": "clause-extraction-v1",
+    "prompt_version": "verbatim-v1",
+    "temperature": 0.0
+  },
+  "runs": [
+    {
+      "document_id": "pingan",
+      "model": "gemma4:e2b-mlx",
+      "input_sha256": "edb6b166ae744aa6f663ce048d66b2294a313aeb460d35b52d5153b3cf04424c",
+      "config": {
+        "schema_version": "clause-extraction-v1",
+        "prompt_version": "verbatim-v1",
+        "temperature": 0.0
+      },
+      "schema_valid": true,
+      "candidate_count": 3,
+      "checks": [
+        {
+          "candidate": {
+            "rule_type": "waiting_period",
+            "found": true,
+            "value": {},
+            "source_text": "自本主险合同保险期间开始日起90天内（含第90天）为等待期。",
+            "source_page": 4,
+            "candidate_status": "unreviewed"
+          },
+          "errors": [
+            "source_text_on_wrong_page"
+          ]
+        },
+        {
+          "candidate": {
+            "rule_type": "waiting_period",
+            "found": true,
+            "value": {},
+            "source_text": "保证续保期间内，如您未明确声明不再续保，本主险合同将自动续保，但您需要在每一个保险期间届满后 60 日内按该保险期间届满时本保险的费率表足额缴纳应缴保险费，才能继续享有本主险合同提供的保障。",
+            "source_page": 3,
+            "candidate_status": "unreviewed"
+          },
+          "errors": []
+        },
+        {
+          "candidate": {
+            "rule_type": "waiting_period",
+            "found": true,
+            "value": {},
+            "source_text": "若发生下列情形之一的，本主险合同和保证续保期间将一并终止，您在下列任一情形发生之后的投保或续保申请均等同于首次申请投保，我们有权拒绝您的投保申请，即使我们同意了您的投保申请，您的保证续保期间和等待期（见2.2条保险责任）也将重新开始计算：",
+            "source_page": 3,
+            "candidate_status": "unreviewed"
+          },
+          "errors": []
+        }
+      ],
+      "raw_output_path": "pingan-gemma4_e2b-mlx-raw.json"
+    },
+    {
+      "document_id": "pingan",
+      "model": "tev1:4b",
+      "input_sha256": "edb6b166ae744aa6f663ce048d66b2294a313aeb460d35b52d5153b3cf04424c",
+      "config": {
+        "schema_version": "clause-extraction-v1",
+        "prompt_version": "verbatim-v1",
+        "temperature": 0.0
+      },
+      "schema_valid": false,
+      "candidate_count": null,
+      "error": "Ollama HTTP 400: {\"error\":\"\\\"tev1:4b\\\" does not support generate\"}",
+      "failed": true,
+      "raw_output_path": null,
+      "not_applicable": true,
+      "not_applicable_reason": "decision_model_no_chat_api"
+    },
+    {
+      "document_id": "pingan",
+      "model": "ornith-1.5:9b",
+      "input_sha256": "edb6b166ae744aa6f663ce048d66b2294a313aeb460d35b52d5153b3cf04424c",
+      "config": {
+        "schema_version": "clause-extraction-v1",
+        "prompt_version": "verbatim-v1",
+        "temperature": 0.0
+      },
+      "schema_valid": true,
+      "candidate_count": 18,
+      "checks": [
+        {
+          "candidate": {
+            "rule_type": "waiting_period",
+            "found": true,
+            "value": {
+              "days": 90
+            },
+            "source_text": "自本主险合同保险期间开始日起90天内（含第90天）为等待期",
+            "source_page": 3,
+            "candidate_status": "unreviewed"
+          },
+          "errors": []
+        },
+        {
+          "candidate": {
+            "rule_type": "waiting_period",
+            "found": true,
+            "value": {
+              "days": 0
+            },
+            "source_text": "因意外伤害发生的保险事故",
+            "source_page": 4,
+            "candidate_status": "unreviewed"
+          },
+          "errors": [
+            "source_text_not_verbatim_in_selected_pages",
+            "source_text_on_wrong_page"
+          ]
+        },
+        {
+          "candidate": {
+            "rule_type": "waiting_period",
+            "found": true,
+            "value": {
+              "days": 0
+            },
+            "source_text": "保证续保期间内每个保险期间届满后60日内，按本主险合同约定足额缴纳应缴的保险费，完成续保的",
+            "source_page": 4,
+            "candidate_status": "unreviewed"
+          },
+          "errors": []
+        },
+        {
+          "candidate": {
+            "rule_type": "deductible",
+            "found": true,
+            "value": {
+              "amount": "10000元"
+            },
+            "source_text": "举例来说，假设免赔额为10000元",
+            "source_page": 4,
+            "candidate_status": "unreviewed"
+          },
+          "errors": []
+        },
+        {
+          "candidate": {
+            "rule_type": "deductible",
+            "found": true,
+            "value": {
+              "amount": "1万"
+            },
+            "source_text": "年免赔额 1万",
+            "source_page": 15,
+            "candidate_status": "unreviewed"
+          },
+          "errors": []
+        },
+        {
+          "candidate": {
+            "rule_type": "reimbursement_ratio",
+            "found": true,
+            "value": {
+              "ratio": "100%"
+            },
+            "source_text": "被保险人因在等待期后初次罹患本主险合同约定的特定疾病，经医院诊断必须住院治疗的",
+            "source_page": 7,
+            "candidate_status": "unreviewed"
+          },
+          "errors": []
+        },
+        {
+          "candidate": {
+            "rule_type": "reimbursement_ratio",
+            "found": true,
+            "value": {
+              "ratio": "100%"
+            },
+            "source_text": "被保险人因在等待期后初次罹患本主险合同约定的特定疾病，经医院诊断必须在医院门诊部门或急诊部门进行如下治疗发生的",
+            "source_page": 7,
+            "candidate_status": "unreviewed"
+          },
+          "errors": []
+        },
+        {
+          "candidate": {
+            "rule_type": "reimbursement_ratio",
+            "found": true,
+            "value": {
+              "ratio": "100%"
+            },
+            "source_text": "被保险人因在等待期后初次罹患的本主险合同约定的特定疾病在住院前30日（含住院当日，以住院病历或出院小结为准）和出院后30日（含出院当日，以住院病历或出院小结为准）内",
+            "source_page": 7,
+            "candidate_status": "unreviewed"
+          },
+          "errors": []
+        },
+        {
+          "candidate": {
+            "rule_type": "reimbursement_ratio",
+            "found": true,
+            "value": {
+              "ratio": "100%"
+            },
+            "source_text": "一般情况下，赔付比例为100%",
+            "source_page": 8,
+            "candidate_status": "unreviewed"
+          },
+          "errors": [
+            "source_text_on_wrong_page"
+          ]
+        },
+        {
+          "candidate": {
+            "rule_type": "reimbursement_ratio",
+            "found": true,
+            "value": {
+              "ratio": "60%"
+            },
+            "source_text": "若被保险人在投保时选择以有基本医疗保险或公费医疗身份投保，但在就诊时未按基本医疗保险或公费医疗有关规定取得医疗费用补偿，则赔付比例为 60%",
+            "source_page": 8,
+            "candidate_status": "unreviewed"
+          },
+          "errors": [
+            "source_text_on_wrong_page"
+          ]
+        },
+        {
+          "candidate": {
+            "rule_type": "annual_limit",
+            "found": true,
+            "value": {
+              "amount": "200万"
+            },
+            "source_text": "在保险期间内，我们赔付一般医疗保险金的累计金额最高以保险计划中约定的保险期间内一般医疗保险金赔付限额为限",
+            "source_page": 8,
+            "candidate_status": "unreviewed"
+          },
+          "errors": []
+        },
+        {
+          "candidate": {
+            "rule_type": "annual_limit",
+            "found": true,
+            "value": {
+              "amount": "200万"
+            },
+            "source_text": "当特定疾病医疗保险金的累计赔付金额也达到保险计划约定的特定疾病医疗保险金赔付限额时",
+            "source_page": 8,
+            "candidate_status": "unreviewed"
+          },
+          "errors": []
+        },
+        {
+          "candidate": {
+            "rule_type": "annual_limit",
+            "found": true,
+            "value": {
+              "amount": "800万"
+            },
+            "source_text": "保证续保期间内，我们基于连续投保的多份本主险合同赔付的所有保险金均以保险计划中约定的保证续保期间内赔付总限额为限",
+            "source_page": 8,
+            "candidate_status": "unreviewed"
+          },
+          "errors": []
+        },
+        {
+          "candidate": {
+            "rule_type": "hospital_scope",
+            "found": true,
+            "value": {
+              "level": "二级以上（含二级）公立医院普通部"
+            },
+            "source_text": "中华人民共和国境内（港、澳、台地区除外）合法经营的二级以上（含二级）属事业单位编制的公立医院的普通部",
+            "source_page": 4,
+            "candidate_status": "unreviewed"
+          },
+          "errors": []
+        },
+        {
+          "candidate": {
+            "rule_type": "hospital_scope",
+            "found": true,
+            "value": {
+              "level": "二级以上（含二级）公立医院普通部"
+            },
+            "source_text": "医院范围 二级以上（含二级）公立医院普通部",
+            "source_page": 15,
+            "candidate_status": "unreviewed"
+          },
+          "errors": []
+        },
+        {
+          "candidate": {
+            "rule_type": "exclusions",
+            "found": true,
+            "value": {
+              "type": "故意行为"
+            },
+            "source_text": "被保险人故意自杀或自伤、故意犯罪或者抗拒依法采取的刑事强制措施",
+            "source_page": 8,
+            "candidate_status": "unreviewed"
+          },
+          "errors": []
+        },
+        {
+          "candidate": {
+            "rule_type": "exclusions",
+            "found": true,
+            "value": {
+              "type": "艾滋病"
+            },
+            "source_text": "被保险人感染艾滋病病毒或患艾滋病期间所患疾病，但特定疾病清单中特定原因引起的艾滋病除外",
+            "source_page": 9,
+            "candidate_status": "unreviewed"
+          },
+          "errors": []
+        },
+        {
+          "candidate": {
+            "rule_type": "exclusions",
+            "found": true,
+            "value": {
+              "type": "医疗鉴定"
+            },
+            "source_text": "各类医疗鉴定，包括但不限于医疗事故鉴定、精神病鉴定、孕妇胎儿性别鉴定、验伤鉴定、亲子鉴定、遗传基因鉴定费用",
+            "source_page": 9,
+            "candidate_status": "unreviewed"
+          },
+          "errors": []
+        }
+      ],
+      "raw_output_path": "pingan-ornith-1.5_9b-raw.json"
+    }
+  ],
+  "baseline_status": "pending_human_review_no_accuracy_claim",
+  "all_succeeded": false,
+  "summary": {
+    "models": [
+      {
+        "model": "gemma4:e2b-mlx",
+        "runs": 1,
+        "schema_valid_runs": 1,
+        "candidate_count": 3,
+        "evidence_errors": 1,
+        "found_rule_types": [
+          "waiting_period"
+        ],
+        "found_rule_type_count": 1,
+        "all_failed": false,
+        "not_applicable": false
+      },
+      {
+        "model": "ornith-1.5:9b",
+        "runs": 1,
+        "schema_valid_runs": 1,
+        "candidate_count": 18,
+        "evidence_errors": 3,
+        "found_rule_types": [
+          "annual_limit",
+          "deductible",
+          "exclusions",
+          "hospital_scope",
+          "reimbursement_ratio",
+          "waiting_period"
+        ],
+        "found_rule_type_count": 6,
+        "all_failed": false,
+        "not_applicable": false
+      }
+    ],
+    "excluded_not_applicable": [
+      {
+        "model": "tev1:4b",
+        "reason": "decision_model_no_chat_api"
+      }
+    ],
+    "selection": {
+      "winner": "ornith-1.5:9b",
+      "rationale": "按六个条款规则类型的覆盖率排序，覆盖率相同时证据错误少者优先；仅覆盖本机模型对比样本，不等于生产准确率。",
+      "ranking": [
+        "ornith-1.5:9b",
+        "gemma4:e2b-mlx"
+      ]
+    },
+    "selection_status": "complete",
+    "note": "所有候选仍为unreviewed；模型对照只验证可用性与证据格式，不替代人工金标准。"
+  },
+  "finished_at": "2026-12-15T08:09:39.678179+00:00"
+}

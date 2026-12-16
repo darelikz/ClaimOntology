@@ -1,0 +1,181 @@
+{
+  "run_id": "RUN_88E3210235244094",
+  "case_id": "CG_535132E80EF3",
+  "release_id": "real-terms-3a7c3845e2b1",
+  "rule_source": "certified",
+  "created_at": "2026-12-15T10:05:10.182814+00:00",
+  "result": {
+    "status": "APPROVED_PARTIAL",
+    "total_billed": "24795.00",
+    "eligible_amount": "21054.00",
+    "deductible_applied": "10000.00",
+    "ratio_applied": "1.0",
+    "remaining_limit": "2000000.00",
+    "payable_amount": "11054.00",
+    "calculation_steps": [
+      {
+        "step": 1,
+        "action": "remove_excluded_items",
+        "input_amount": "24795.00",
+        "output_amount": "21054.00",
+        "rule_id": "CG-DEMO-EXCLUSION-1",
+        "details": {
+          "excluded_total": "3741.00"
+        }
+      },
+      {
+        "step": 2,
+        "action": "apply_deductible",
+        "input_amount": "21054.00",
+        "output_amount": "11054.00",
+        "rule_id": "real-terms-3a7c3845e2b1",
+        "details": {
+          "deductible": "10000.00"
+        }
+      },
+      {
+        "step": 3,
+        "action": "apply_reimbursement_ratio",
+        "input_amount": "11054.00",
+        "output_amount": "11054.00",
+        "rule_id": "real-terms-3a7c3845e2b1",
+        "details": {
+          "ratio": "1.0"
+        }
+      },
+      {
+        "step": 4,
+        "action": "apply_remaining_annual_limit",
+        "input_amount": "11054.00",
+        "output_amount": "11054.00",
+        "rule_id": "real-terms-3a7c3845e2b1",
+        "details": {
+          "remaining_limit": "2000000.00"
+        }
+      }
+    ],
+    "deductions": [
+      {
+        "item_code": "DEMO_COMPANION",
+        "item_name": "陪护费",
+        "amount": "696.00",
+        "reason": "演示合同：非医疗陪护费用除外",
+        "rule_id": "CG-DEMO-EXCLUSION-1"
+      },
+      {
+        "item_code": "DEMO_TONIC",
+        "item_name": "滋补类中药",
+        "amount": "3045.00",
+        "reason": "演示合同：滋补类药品除外",
+        "rule_id": "CG-DEMO-EXCLUSION-1"
+      }
+    ],
+    "review_reasons": [],
+    "rule_references": [
+      "real-terms-3a7c3845e2b1",
+      "CG-DEMO-EXCLUSION-1"
+    ]
+  },
+  "shacl": {
+    "conforms": true,
+    "report": "Validation Report\nConforms: True\n",
+    "triple_count": 73
+  },
+  "rule_set": [
+    {
+      "rule_type": "waiting_period",
+      "rule_id": "RULE-PINGAN-WAITING_PERIOD",
+      "source_page": 15,
+      "source_sha256": "2803e18ca64d2fb3af3987d1d33ba8ba48989e081141b6f3113c193366b5cd86",
+      "normalized_value": "{\"days\":90,\"exceptions\":[\"意外伤害\",\"保证续保期间内按约定完成续保\"]}"
+    },
+    {
+      "rule_type": "hospital_scope",
+      "rule_id": "RULE-PINGAN-HOSPITAL_SCOPE",
+      "source_page": 15,
+      "source_sha256": "2803e18ca64d2fb3af3987d1d33ba8ba48989e081141b6f3113c193366b5cd86",
+      "normalized_value": "{\"region\":\"中国大陆（不含港澳台）\",\"level\":\"二级以上（含二级）\",\"ownership\":\"公立医院\",\"department\":\"普通部\",\"excluded_departments\":[\"特需部\",\"VIP部\",\"国际部\",\"国际医疗中心\"],\"excluded_institutions\":[\"疗养院\",\"护理院\",\"康复机构\",\"戒酒或戒毒中心\",\"精神心理治疗中心\",\"联合医院或联合病房\"]}"
+    },
+    {
+      "rule_type": "deductible",
+      "rule_id": "RULE-PINGAN-DEDUCTIBLE",
+      "source_page": 15,
+      "source_sha256": "2803e18ca64d2fb3af3987d1d33ba8ba48989e081141b6f3113c193366b5cd86",
+      "normalized_value": "{\"amount\":10000,\"currency\":\"CNY\",\"period\":\"保险期间\",\"scope\":\"单一被保险人\",\"basic_medical_insurance_offset\":false}"
+    },
+    {
+      "rule_type": "reimbursement_ratio",
+      "rule_id": "RULE-PINGAN-REIMBURSEMENT_RATIO",
+      "source_page": 15,
+      "source_sha256": "2803e18ca64d2fb3af3987d1d33ba8ba48989e081141b6f3113c193366b5cd86",
+      "normalized_value": "{\"default\":1.0,\"basic_medical_insurance_penalty\":0.6}"
+    },
+    {
+      "rule_type": "annual_limit",
+      "rule_id": "RULE-PINGAN-ANNUAL_LIMIT",
+      "source_page": 15,
+      "source_sha256": "2803e18ca64d2fb3af3987d1d33ba8ba48989e081141b6f3113c193366b5cd86",
+      "normalized_value": "{\"guaranteed_renewal_period\":8000000,\"general\":2000000,\"specified_disease\":2000000,\"unit\":\"CNY\",\"scope\":\"分项限额\"}"
+    },
+    {
+      "rule_type": "exclusions",
+      "rule_id": "RULE-PINGAN-EXCLUSIONS",
+      "source_page": 8,
+      "source_sha256": "2803e18ca64d2fb3af3987d1d33ba8ba48989e081141b6f3113c193366b5cd86",
+      "normalized_value": "{\"event_exclusion_groups\":18,\"expense_exclusion_groups\":8,\"includes\":[\"故意行为及违法犯罪\",\"高风险活动\",\"既往症及特别约定除外疾病\",\"精神和行为障碍治疗\",\"美容整形及非功能性治疗\",\"生育及不孕不育相关\",\"牙科口腔科\",\"实验性治疗\",\"非医嘱治疗或购药\",\"非医院实施或收费\",\"未经批准治疗或药品\",\"康复治疗\",\"中草药及泡制酒制剂\",\"基因疗法和细胞免疫疗法\",\"部分人工器官\",\"非一次性及非处方医疗器械\"]}"
+    }
+  ],
+  "artifacts": {
+    "case_abox": {
+      "path": "runs/RUN_88E3210235244094/abox.ttl",
+      "sha256": "bf9bb4ca0068ffb191f084c5ac9de73c88b7c9c098fd256cd935ef732d66dd99"
+    }
+  },
+  "input_sha256": "8af9d648f9f36e2b5842b0da81108c08774eec078878cf170454cfcf997d9af3",
+  "human_review_required": false,
+  "notice": "基于人工审核认证的真实条款规则进行核验；真实规则仍非生产理赔决定。",
+  "rule_refs": [
+    {
+      "rule_type": "waiting_period",
+      "rule_id": "RULE-PINGAN-WAITING_PERIOD",
+      "source_page": 15,
+      "source_sha256": "2803e18ca64d2fb3af3987d1d33ba8ba48989e081141b6f3113c193366b5cd86",
+      "normalized_value": "{\"days\":90,\"exceptions\":[\"意外伤害\",\"保证续保期间内按约定完成续保\"]}"
+    },
+    {
+      "rule_type": "hospital_scope",
+      "rule_id": "RULE-PINGAN-HOSPITAL_SCOPE",
+      "source_page": 15,
+      "source_sha256": "2803e18ca64d2fb3af3987d1d33ba8ba48989e081141b6f3113c193366b5cd86",
+      "normalized_value": "{\"region\":\"中国大陆（不含港澳台）\",\"level\":\"二级以上（含二级）\",\"ownership\":\"公立医院\",\"department\":\"普通部\",\"excluded_departments\":[\"特需部\",\"VIP部\",\"国际部\",\"国际医疗中心\"],\"excluded_institutions\":[\"疗养院\",\"护理院\",\"康复机构\",\"戒酒或戒毒中心\",\"精神心理治疗中心\",\"联合医院或联合病房\"]}"
+    },
+    {
+      "rule_type": "deductible",
+      "rule_id": "RULE-PINGAN-DEDUCTIBLE",
+      "source_page": 15,
+      "source_sha256": "2803e18ca64d2fb3af3987d1d33ba8ba48989e081141b6f3113c193366b5cd86",
+      "normalized_value": "{\"amount\":10000,\"currency\":\"CNY\",\"period\":\"保险期间\",\"scope\":\"单一被保险人\",\"basic_medical_insurance_offset\":false}"
+    },
+    {
+      "rule_type": "reimbursement_ratio",
+      "rule_id": "RULE-PINGAN-REIMBURSEMENT_RATIO",
+      "source_page": 15,
+      "source_sha256": "2803e18ca64d2fb3af3987d1d33ba8ba48989e081141b6f3113c193366b5cd86",
+      "normalized_value": "{\"default\":1.0,\"basic_medical_insurance_penalty\":0.6}"
+    },
+    {
+      "rule_type": "annual_limit",
+      "rule_id": "RULE-PINGAN-ANNUAL_LIMIT",
+      "source_page": 15,
+      "source_sha256": "2803e18ca64d2fb3af3987d1d33ba8ba48989e081141b6f3113c193366b5cd86",
+      "normalized_value": "{\"guaranteed_renewal_period\":8000000,\"general\":2000000,\"specified_disease\":2000000,\"unit\":\"CNY\",\"scope\":\"分项限额\"}"
+    },
+    {
+      "rule_type": "exclusions",
+      "rule_id": "RULE-PINGAN-EXCLUSIONS",
+      "source_page": 8,
+      "source_sha256": "2803e18ca64d2fb3af3987d1d33ba8ba48989e081141b6f3113c193366b5cd86",
+      "normalized_value": "{\"event_exclusion_groups\":18,\"expense_exclusion_groups\":8,\"includes\":[\"故意行为及违法犯罪\",\"高风险活动\",\"既往症及特别约定除外疾病\",\"精神和行为障碍治疗\",\"美容整形及非功能性治疗\",\"生育及不孕不育相关\",\"牙科口腔科\",\"实验性治疗\",\"非医嘱治疗或购药\",\"非医院实施或收费\",\"未经批准治疗或药品\",\"康复治疗\",\"中草药及泡制酒制剂\",\"基因疗法和细胞免疫疗法\",\"部分人工器官\",\"非一次性及非处方医疗器械\"]}"
+    }
+  ]
+}

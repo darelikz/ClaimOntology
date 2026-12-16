@@ -1,0 +1,86 @@
+{
+  "case_id": "CG_B864F1D435A4",
+  "contract_parameters": {
+    "annual_deductible": "10000",
+    "annual_limit": "2000000",
+    "eligible_hospital_text": "二级以上（含二级） 公立医院 普通部（认证发布 real-terms-3a7c3845e2b1）",
+    "reimbursement_ratio": "1.0",
+    "waiting_period_days": 90
+  },
+  "gold_status": "candidate_pending_human_confirmation",
+  "human_confirmed": false,
+  "note": "候选金标准由参考理算器生成，只供人工逐案确认；确认前不得用于准确率报告。",
+  "reference_adjudication": {
+    "calculation_steps": [
+      {
+        "action": "remove_excluded_items",
+        "details": {
+          "excluded_total": "3698.00"
+        },
+        "input_amount": "24510.00",
+        "output_amount": "20812.00",
+        "rule_id": "CG-DEMO-EXCLUSION-1",
+        "step": 1
+      },
+      {
+        "action": "apply_deductible",
+        "details": {
+          "deductible": "10000.00"
+        },
+        "input_amount": "20812.00",
+        "output_amount": "10812.00",
+        "rule_id": "real-terms-3a7c3845e2b1",
+        "step": 2
+      },
+      {
+        "action": "apply_reimbursement_ratio",
+        "details": {
+          "ratio": "1.0"
+        },
+        "input_amount": "10812.00",
+        "output_amount": "10812.00",
+        "rule_id": "real-terms-3a7c3845e2b1",
+        "step": 3
+      },
+      {
+        "action": "apply_remaining_annual_limit",
+        "details": {
+          "remaining_limit": "2000000.00"
+        },
+        "input_amount": "10812.00",
+        "output_amount": "10812.00",
+        "rule_id": "real-terms-3a7c3845e2b1",
+        "step": 4
+      }
+    ],
+    "deductible_applied": "10000.00",
+    "deductions": [
+      {
+        "amount": "688.00",
+        "item_code": "DEMO_COMPANION",
+        "item_name": "陪护费",
+        "reason": "演示合同：非医疗陪护费用除外",
+        "rule_id": "CG-DEMO-EXCLUSION-1"
+      },
+      {
+        "amount": "3010.00",
+        "item_code": "DEMO_TONIC",
+        "item_name": "滋补类中药",
+        "reason": "演示合同：滋补类药品除外",
+        "rule_id": "CG-DEMO-EXCLUSION-1"
+      }
+    ],
+    "eligible_amount": "20812.00",
+    "payable_amount": "10812.00",
+    "ratio_applied": "1.0",
+    "remaining_limit": "2000000.00",
+    "review_reasons": [],
+    "rule_references": [
+      "real-terms-3a7c3845e2b1",
+      "CG-DEMO-EXCLUSION-1"
+    ],
+    "status": "APPROVED_PARTIAL",
+    "total_billed": "24510.00"
+  },
+  "release_id": "real-terms-3a7c3845e2b1"
+}

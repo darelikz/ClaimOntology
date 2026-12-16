@@ -1,0 +1,117 @@
+@prefix : <https://claimguard.local/ontology#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# ============================================================
+# SHACL：入库门禁（形状约束）
+# 把原方案「双解析交叉、数值回溯、歧义规则、业务抽检」
+# 从散落在 Python 代码里的 if-else，升级为随数据走的可校验约束。
+# ============================================================
+
+:SevenTupleShape a sh:NodeShape ;
+    sh:name "核验单元门禁"@zh ;
+    sh:targetClass :PolicyVersion ;
+    sh:property [
+        sh:path :hasField ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ;
+        sh:message "缺少【字段】"@zh ;
+    ] ;
+    sh:property [
+        sh:path :hasValue ; sh:minCount 1 ; sh:datatype xsd:string ;
+        sh:message "缺少【值】"@zh ;
+    ] ;
+    sh:property [
+        sh:path :hasUnit ; sh:minCount 1 ; sh:datatype xsd:string ;
+        sh:message "缺少【单位】，数值无单位不得入库"@zh ;
+    ] ;
+    sh:property [
+        sh:path :hasConditionText ; sh:minCount 1 ; sh:datatype xsd:string ;
+        sh:message "缺少【条件】"@zh ;
+    ] ;
+    sh:property [
+        sh:path :hasScheme ; sh:minCount 1 ; sh:datatype xsd:string ;
+        sh:message "缺少【方案】"@zh ;
+    ] ;
+    sh:property [
+        sh:path :hasSource ; sh:minCount 1 ; sh:datatype xsd:string ;
+        sh:message "缺少【来源】，无原文锚点的知识不得入库"@zh ;
+    ] ;
+    sh:property [
+        sh:path :validFrom ; sh:minCount 1 ; sh:datatype xsd:dateTime ;
+        sh:message "缺少生效时间"@zh ;
+    ] ;
+    sh:property [
+        sh:path :validTo ; sh:minCount 1 ; sh:datatype xsd:dateTime ;
+        sh:message "缺少失效时间"@zh ;
+    ] ;
+    sh:property [
+        sh:path :recordedAt ; sh:minCount 1 ; sh:datatype xsd:dateTime ;
+        sh:message "缺少记录时间，时态过滤无法确定 version recorded_at"@zh ;
+    ] .
+
+# 时态区间合法性：validFrom < validTo
+:ValidityWindowShape a sh:NodeShape ;
+    sh:targetClass :PolicyVersion ;
+    sh:sparql [
+        sh:message "生效时间晚于或等于失效时间，版本区间非法"@zh ;
+        sh:select """
+            SELECT $this WHERE {
+                $this :validFrom ?f ; :validTo ?t .
+                FILTER(?f >= ?t)
+            }
+        """ ;
+    ] .
+
+# 歧义规则：核验单元里「受保人年龄」不得被写成「保单年度」
+# 对应原方案中"受保人年龄75/80岁"误读为"保单年度75/80"的真实解析幻觉
+:AmbiguityShape a sh:NodeShape ;
+    sh:targetClass :PolicyVersion ;
+    sh:sparql [
+        sh:message "歧义命中：字段为【受保人年龄】但取值疑似【保单年度】，需业务确认后入库"@zh ;
+        sh:select """
+            SELECT $this WHERE {
+                $this :hasField ?f ; :hasValue ?v .
+                FILTER(CONTAINS(STR(?f), "受保人年龄") && CONTAINS(STR(?v), "保单年度"))
+            }
+        """ ;
+    ] .
+
+# 原子声明必须有证据锚点 + 且只能有一个核验结论
+:AssertionShape a sh:NodeShape ;
+    sh:targetClass :Assertion ;
+    sh:property [
+        sh:path :anchoredTo ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "原子声明必须且只能锚定一个原文证据"@zh ;
+    ] ;
+    sh:property [
+        sh:path :hasOutcome ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "原子声明必须且只能有一个核验结论"@zh ;
+    ] ;
+    sh:property [
+        sh:path :hasState ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "原子声明必须有一个中间状态"@zh ;
+    ] .
+
+# 案件必须绑定适用版本、事故时点与计算口径
+:ClaimCaseShape a sh:NodeShape ;
+    sh:targetClass :ClaimCase ;
+    sh:property [
+        sh:path :governedBy ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "案件必须按事故时点绑定唯一适用条款版本"@zh ;
+    ] ;
+    sh:property [
+        sh:path :incidentDate ; sh:minCount 1 ; sh:datatype xsd:dateTime ;
+        sh:message "缺少事故时点，无法做时态版本选择"@zh ;
+    ] ;
+    sh:property [
+        sh:path :usesBasis ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "一案只能用一个计算口径；多口径需人工对齐，禁止自动合并"@zh ;
+    ] .
+
+# 证据锚点必须有页码
+:EvidenceAnchorShape a sh:NodeShape ;
+    sh:targetClass :EvidenceAnchor ;
+    sh:property [
+        sh:path :pageNo ; sh:minCount 1 ; sh:datatype xsd:integer ;
+        sh:message "证据锚点缺少页码"@zh ;
+    ] .

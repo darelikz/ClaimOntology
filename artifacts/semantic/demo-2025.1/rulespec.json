@@ -1,0 +1,300 @@
+[
+  {
+    "rule_id": "CG-V2024-WAITING_PERIOD",
+    "rule_type": "waiting_period",
+    "expression": "admission_date >= effective_date + waiting_days",
+    "parameters": {
+      "waiting_days": 90
+    },
+    "contract_version": "V2024",
+    "valid_from": "2024-01-01",
+    "valid_to": "2024-12-31",
+    "source_text": "演示等待期：90日",
+    "source_anchor": "CG-DEMO-2024-2.4",
+    "review_status": "synthetic_fixture_approved",
+    "reviewer": "project_authored_contract_fixture",
+    "release": "demo-2025.1"
+  },
+  {
+    "rule_id": "CG-V2024-HOSPITAL_SCOPE",
+    "rule_type": "hospital_scope",
+    "expression": "qualification_valid AND is_public AND level IN eligible_levels AND department == '普通部'",
+    "parameters": {
+      "eligible_levels": "二级及以上",
+      "department": "普通部"
+    },
+    "contract_version": "V2024",
+    "valid_from": "2024-01-01",
+    "valid_to": "2024-12-31",
+    "source_text": "二级及以上公立医院普通部（演示约定）",
+    "source_anchor": "CG-DEMO-2024-2.4",
+    "review_status": "synthetic_fixture_approved",
+    "reviewer": "project_authored_contract_fixture",
+    "release": "demo-2025.1"
+  },
+  {
+    "rule_id": "CG-V2024-DEDUCTIBLE",
+    "rule_type": "deductible",
+    "expression": "max(eligible_amount - annual_deductible, 0)",
+    "parameters": {
+      "amount": "10000.00",
+      "currency": "CNY"
+    },
+    "contract_version": "V2024",
+    "valid_from": "2024-01-01",
+    "valid_to": "2024-12-31",
+    "source_text": "年度免赔额：10000.00元",
+    "source_anchor": "CG-DEMO-2024-2.4",
+    "review_status": "synthetic_fixture_approved",
+    "reviewer": "project_authored_contract_fixture",
+    "release": "demo-2025.1"
+  },
+  {
+    "rule_id": "CG-V2024-REIMBURSEMENT_RATIO",
+    "rule_type": "reimbursement_ratio",
+    "expression": "after_deductible * reimbursement_ratio",
+    "parameters": {
+      "ratio": "1.00"
+    },
+    "contract_version": "V2024",
+    "valid_from": "2024-01-01",
+    "valid_to": "2024-12-31",
+    "source_text": "演示给付比例：1.00",
+    "source_anchor": "CG-DEMO-2024-2.4",
+    "review_status": "synthetic_fixture_approved",
+    "reviewer": "project_authored_contract_fixture",
+    "release": "demo-2025.1"
+  },
+  {
+    "rule_id": "CG-V2024-ANNUAL_LIMIT",
+    "rule_type": "annual_limit",
+    "expression": "min(ratio_amount, annual_limit - prior_paid_amount)",
+    "parameters": {
+      "amount": "200000.00",
+      "currency": "CNY"
+    },
+    "contract_version": "V2024",
+    "valid_from": "2024-01-01",
+    "valid_to": "2024-12-31",
+    "source_text": "年度限额：200000.00元",
+    "source_anchor": "CG-DEMO-2024-2.4",
+    "review_status": "synthetic_fixture_approved",
+    "reviewer": "project_authored_contract_fixture",
+    "release": "demo-2025.1"
+  },
+  {
+    "rule_id": "CG-V2024-REQUIRED_MATERIALS",
+    "rule_type": "required_materials",
+    "expression": "'discharge_summary' IN present_documents",
+    "parameters": {
+      "required": "discharge_summary"
+    },
+    "contract_version": "V2024",
+    "valid_from": "2024-01-01",
+    "valid_to": "2024-12-31",
+    "source_text": "必须提供出院小结",
+    "source_anchor": "CG-DEMO-2024-2.4",
+    "review_status": "synthetic_fixture_approved",
+    "reviewer": "project_authored_contract_fixture",
+    "release": "demo-2025.1"
+  },
+  {
+    "rule_id": "CG-V2024-EXCLUSIONS",
+    "rule_type": "exclusions",
+    "expression": "exclude items where contract_eligible is false",
+    "parameters": {
+      "decision": "deterministic_bill_item_eligibility"
+    },
+    "contract_version": "V2024",
+    "valid_from": "2024-01-01",
+    "valid_to": "2024-12-31",
+    "source_text": "演示除外：非医疗陪护费用、滋补类药品",
+    "source_anchor": "CG-DEMO-2024-2.4",
+    "review_status": "synthetic_fixture_approved",
+    "reviewer": "project_authored_contract_fixture",
+    "release": "demo-2025.1"
+  },
+  {
+    "rule_id": "CG-V2024-DIAGNOSIS_CODE_VALID",
+    "rule_type": "diagnosis_code_valid",
+    "expression": "primary_diagnosis_code IN icd10_clinical_table",
+    "parameters": {
+      "table": "ICD-10-国家临床版2.0",
+      "count": "34708"
+    },
+    "contract_version": "V2024",
+    "valid_from": "2024-01-01",
+    "valid_to": "2024-12-31",
+    "source_text": "主诊断编码必须在 ICD-10 国家临床版 2.0 编码表内",
+    "source_anchor": "CG-DEMO-2024-2.4",
+    "review_status": "synthetic_fixture_approved",
+    "reviewer": "project_authored_contract_fixture",
+    "release": "demo-2025.1"
+  },
+  {
+    "rule_id": "CG-V2024-DRUG_INDICATION_MATCH",
+    "rule_type": "drug_indication_match",
+    "expression": "special_drug.indications CONTAINS primary_diagnosis_text",
+    "parameters": {
+      "table": "中保协-药品保障推荐清单-第一版-2026",
+      "count": "58"
+    },
+    "contract_version": "V2024",
+    "valid_from": "2024-01-01",
+    "valid_to": "2024-12-31",
+    "source_text": "特药费用必须与主诊断适应症匹配；不匹配进入医学用药复核",
+    "source_anchor": "CG-DEMO-2024-2.4",
+    "review_status": "synthetic_fixture_approved",
+    "reviewer": "project_authored_contract_fixture",
+    "release": "demo-2025.1"
+  },
+  {
+    "rule_id": "CG-V2025-WAITING_PERIOD",
+    "rule_type": "waiting_period",
+    "expression": "admission_date >= effective_date + waiting_days",
+    "parameters": {
+      "waiting_days": 30
+    },
+    "contract_version": "V2025",
+    "valid_from": "2025-01-01",
+    "valid_to": "2025-12-31",
+    "source_text": "演示等待期：30日",
+    "source_anchor": "CG-DEMO-2025-2.4",
+    "review_status": "synthetic_fixture_approved",
+    "reviewer": "project_authored_contract_fixture",
+    "release": "demo-2025.1"
+  },
+  {
+    "rule_id": "CG-V2025-HOSPITAL_SCOPE",
+    "rule_type": "hospital_scope",
+    "expression": "qualification_valid AND is_public AND level IN eligible_levels AND department == '普通部'",
+    "parameters": {
+      "eligible_levels": "二级及以上",
+      "department": "普通部"
+    },
+    "contract_version": "V2025",
+    "valid_from": "2025-01-01",
+    "valid_to": "2025-12-31",
+    "source_text": "二级及以上公立医院普通部（演示约定）",
+    "source_anchor": "CG-DEMO-2025-2.4",
+    "review_status": "synthetic_fixture_approved",
+    "reviewer": "project_authored_contract_fixture",
+    "release": "demo-2025.1"
+  },
+  {
+    "rule_id": "CG-V2025-DEDUCTIBLE",
+    "rule_type": "deductible",
+    "expression": "max(eligible_amount - annual_deductible, 0)",
+    "parameters": {
+      "amount": "8000.00",
+      "currency": "CNY"
+    },
+    "contract_version": "V2025",
+    "valid_from": "2025-01-01",
+    "valid_to": "2025-12-31",
+    "source_text": "年度免赔额：8000.00元",
+    "source_anchor": "CG-DEMO-2025-2.4",
+    "review_status": "synthetic_fixture_approved",
+    "reviewer": "project_authored_contract_fixture",
+    "release": "demo-2025.1"
+  },
+  {
+    "rule_id": "CG-V2025-REIMBURSEMENT_RATIO",
+    "rule_type": "reimbursement_ratio",
+    "expression": "after_deductible * reimbursement_ratio",
+    "parameters": {
+      "ratio": "0.90"
+    },
+    "contract_version": "V2025",
+    "valid_from": "2025-01-01",
+    "valid_to": "2025-12-31",
+    "source_text": "演示给付比例：0.90",
+    "source_anchor": "CG-DEMO-2025-2.4",
+    "review_status": "synthetic_fixture_approved",
+    "reviewer": "project_authored_contract_fixture",
+    "release": "demo-2025.1"
+  },
+  {
+    "rule_id": "CG-V2025-ANNUAL_LIMIT",
+    "rule_type": "annual_limit",
+    "expression": "min(ratio_amount, annual_limit - prior_paid_amount)",
+    "parameters": {
+      "amount": "200000.00",
+      "currency": "CNY"
+    },
+    "contract_version": "V2025",
+    "valid_from": "2025-01-01",
+    "valid_to": "2025-12-31",
+    "source_text": "年度限额：200000.00元",
+    "source_anchor": "CG-DEMO-2025-2.4",
+    "review_status": "synthetic_fixture_approved",
+    "reviewer": "project_authored_contract_fixture",
+    "release": "demo-2025.1"
+  },
+  {
+    "rule_id": "CG-V2025-REQUIRED_MATERIALS",
+    "rule_type": "required_materials",
+    "expression": "'discharge_summary' IN present_documents",
+    "parameters": {
+      "required": "discharge_summary"
+    },
+    "contract_version": "V2025",
+    "valid_from": "2025-01-01",
+    "valid_to": "2025-12-31",
+    "source_text": "必须提供出院小结",
+    "source_anchor": "CG-DEMO-2025-2.4",
+    "review_status": "synthetic_fixture_approved",
+    "reviewer": "project_authored_contract_fixture",
+    "release": "demo-2025.1"
+  },
+  {
+    "rule_id": "CG-V2025-EXCLUSIONS",
+    "rule_type": "exclusions",
+    "expression": "exclude items where contract_eligible is false",
+    "parameters": {
+      "decision": "deterministic_bill_item_eligibility"
+    },
+    "contract_version": "V2025",
+    "valid_from": "2025-01-01",
+    "valid_to": "2025-12-31",
+    "source_text": "演示除外：非医疗陪护费用、滋补类药品",
+    "source_anchor": "CG-DEMO-2025-2.4",
+    "review_status": "synthetic_fixture_approved",
+    "reviewer": "project_authored_contract_fixture",
+    "release": "demo-2025.1"
+  },
+  {
+    "rule_id": "CG-V2025-DIAGNOSIS_CODE_VALID",
+    "rule_type": "diagnosis_code_valid",
+    "expression": "primary_diagnosis_code IN icd10_clinical_table",
+    "parameters": {
+      "table": "ICD-10-国家临床版2.0",
+      "count": "34708"
+    },
+    "contract_version": "V2025",
+    "valid_from": "2025-01-01",
+    "valid_to": "2025-12-31",
+    "source_text": "主诊断编码必须在 ICD-10 国家临床版 2.0 编码表内",
+    "source_anchor": "CG-DEMO-2025-2.4",
+    "review_status": "synthetic_fixture_approved",
+    "reviewer": "project_authored_contract_fixture",
+    "release": "demo-2025.1"
+  },
+  {
+    "rule_id": "CG-V2025-DRUG_INDICATION_MATCH",
+    "rule_type": "drug_indication_match",
+    "expression": "special_drug.indications CONTAINS primary_diagnosis_text",
+    "parameters": {
+      "table": "中保协-药品保障推荐清单-第一版-2026",
+      "count": "58"
+    },
+    "contract_version": "V2025",
+    "valid_from": "2025-01-01",
+    "valid_to": "2025-12-31",
+    "source_text": "特药费用必须与主诊断适应症匹配；不匹配进入医学用药复核",
+    "source_anchor": "CG-DEMO-2025-2.4",
+    "review_status": "synthetic_fixture_approved",
+    "reviewer": "project_authored_contract_fixture",
+    "release": "demo-2025.1"
+  }
+]

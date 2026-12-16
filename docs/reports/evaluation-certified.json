@@ -1,0 +1,818 @@
+{
+  "dataset": "data/pingan_demo",
+  "cases": 22,
+  "rule_release": "real-terms-3a7c3845e2b1",
+  "rule_source": "certified_real_terms",
+  "evaluation_scope": "基于已认证真实条款规则的回归（某安 e生保）",
+  "evaluation_type": "internal_synthetic_regression_human_confirmed_gold",
+  "independent_human_gold_review_completed": true,
+  "accuracy_reporting_allowed": true,
+  "gold_status": "human_confirmed",
+  "clean_cases": 22,
+  "clean_case_false_alarms": 0,
+  "notice_discrepancy_detected": 0,
+  "human_review_routed": 8,
+  "status_match": 22,
+  "amount_match": 22,
+  "by_error_type": {},
+  "records": [
+    {
+      "case_id": "CG_30D41D5B0FCC",
+      "rule_release": "real-terms-3a7c3845e2b1",
+      "rule_source": "certified_real_terms",
+      "contract_version": "real-terms-3a7c3845e2b1",
+      "expected_clean": true,
+      "expected_error_types": [],
+      "expected_status": "REJECTED_HOSPITAL_INELIGIBLE",
+      "observed_notice_status": "REJECTED_HOSPITAL_INELIGIBLE",
+      "recomputed_status": "REJECTED_HOSPITAL_INELIGIBLE",
+      "expected_payable": "0.00",
+      "observed_notice_payable": "0.00",
+      "recomputed_payable": "0.00",
+      "status_match": true,
+      "amount_match": true,
+      "notice_discrepancy_detected": false,
+      "clean_case_false_alarm": false,
+      "human_review_reasons": [
+        "医院性质、等级、部门或资质不符合演示合同"
+      ],
+      "deductions": [],
+      "independent_human_gold_review": true,
+      "gold_reviewer": "审核员1",
+      "gold_notes": [
+        "已知缺口2：annual_limit 仅映射一般医疗保险金 200 万元；特定疾病医疗保险金 200 万元分项限额与保证续保期间 800 万元总限额未参与理算。",
+        "已知缺口3：hospital_scope 的排除机构（疗养院/护理院/康复机构/戒酒戒毒中心/精神心理治疗中心/联合医院或联合病房）未映射到理算器；特需部/VIP/国际部由 department=普通部 逻辑覆盖。"
+      ]
+    },
+    {
+      "case_id": "CG_516F62D8672D",
+      "rule_release": "real-terms-3a7c3845e2b1",
+      "rule_source": "certified_real_terms",
+      "contract_version": "real-terms-3a7c3845e2b1",
+      "expected_clean": true,
+      "expected_error_types": [],
+      "expected_status": "REJECTED_HOSPITAL_INELIGIBLE",
+      "observed_notice_status": "REJECTED_HOSPITAL_INELIGIBLE",
+      "recomputed_status": "REJECTED_HOSPITAL_INELIGIBLE",
+      "expected_payable": "0.00",
+      "observed_notice_payable": "0.00",
+      "recomputed_payable": "0.00",
+      "status_match": true,
+      "amount_match": true,
+      "notice_discrepancy_detected": false,
+      "clean_case_false_alarm": false,
+      "human_review_reasons": [
+        "医院性质、等级、部门或资质不符合演示合同"
+      ],
+      "deductions": [],
+      "independent_human_gold_review": true,
+      "gold_reviewer": "审核员1",
+      "gold_notes": [
+        "已知缺口2：annual_limit 仅映射一般医疗保险金 200 万元；特定疾病医疗保险金 200 万元分项限额与保证续保期间 800 万元总限额未参与理算。",
+        "已知缺口3：hospital_scope 的排除机构（疗养院/护理院/康复机构/戒酒戒毒中心/精神心理治疗中心/联合医院或联合病房）未映射到理算器；特需部/VIP/国际部由 department=普通部 逻辑覆盖。"
+      ]
+    },
+    {
+      "case_id": "CG_535132E80EF3",
+      "rule_release": "real-terms-3a7c3845e2b1",
+      "rule_source": "certified_real_terms",
+      "contract_version": "real-terms-3a7c3845e2b1",
+      "expected_clean": true,
+      "expected_error_types": [],
+      "expected_status": "APPROVED_PARTIAL",
+      "observed_notice_status": "APPROVED_PARTIAL",
+      "recomputed_status": "APPROVED_PARTIAL",
+      "expected_payable": "11054.00",
+      "observed_notice_payable": "11054.00",
+      "recomputed_payable": "11054.00",
+      "status_match": true,
+      "amount_match": true,
+      "notice_discrepancy_detected": false,
+      "clean_case_false_alarm": false,
+      "human_review_reasons": [],
+      "deductions": [
+        {
+          "item_code": "DEMO_COMPANION",
+          "item_name": "陪护费",
+          "amount": "696.00",
+          "reason": "演示合同：非医疗陪护费用除外",
+          "rule_id": "CG-DEMO-EXCLUSION-1"
+        },
+        {
+          "item_code": "DEMO_TONIC",
+          "item_name": "滋补类中药",
+          "amount": "3045.00",
+          "reason": "演示合同：滋补类药品除外",
+          "rule_id": "CG-DEMO-EXCLUSION-1"
+        }
+      ],
+      "independent_human_gold_review": true,
+      "gold_reviewer": "审核员1",
+      "gold_notes": [
+        "已知缺口2：annual_limit 仅映射一般医疗保险金 200 万元；特定疾病医疗保险金 200 万元分项限额与保证续保期间 800 万元总限额未参与理算。",
+        "已知缺口3：hospital_scope 的排除机构（疗养院/护理院/康复机构/戒酒戒毒中心/精神心理治疗中心/联合医院或联合病房）未映射到理算器；特需部/VIP/国际部由 department=普通部 逻辑覆盖。"
+      ]
+    },
+    {
+      "case_id": "CG_541D1CC57E9D",
+      "rule_release": "real-terms-3a7c3845e2b1",
+      "rule_source": "certified_real_terms",
+      "contract_version": "real-terms-3a7c3845e2b1",
+      "expected_clean": true,
+      "expected_error_types": [],
+      "expected_status": "APPROVED_PARTIAL",
+      "observed_notice_status": "APPROVED_PARTIAL",
+      "recomputed_status": "APPROVED_PARTIAL",
+      "expected_payable": "10552.80",
+      "observed_notice_payable": "10552.80",
+      "recomputed_payable": "10552.80",
+      "status_match": true,
+      "amount_match": true,
+      "notice_discrepancy_detected": false,
+      "clean_case_false_alarm": false,
+      "human_review_reasons": [],
+      "deductions": [
+        {
+          "item_code": "DEMO_COMPANION",
+          "item_name": "陪护费",
+          "amount": "912.00",
+          "reason": "演示合同：非医疗陪护费用除外",
+          "rule_id": "CG-DEMO-EXCLUSION-1"
+        },
+        {
+          "item_code": "DEMO_TONIC",
+          "item_name": "滋补类中药",
+          "amount": "3990.00",
+          "reason": "演示合同：滋补类药品除外",
+          "rule_id": "CG-DEMO-EXCLUSION-1"
+        }
+      ],
+      "independent_human_gold_review": true,
+      "gold_reviewer": "审核员1",
+      "gold_notes": [
+        "补案覆盖：医保罚则 0.6（以有基本医疗保险身份投保但就诊时未取得医保补偿，赔付比例 60%）。"
+      ]
+    },
+    {
+      "case_id": "CG_56AC5EA5EEC4",
+      "rule_release": "real-terms-3a7c3845e2b1",
+      "rule_source": "certified_real_terms",
+      "contract_version": "real-terms-3a7c3845e2b1",
+      "expected_clean": true,
+      "expected_error_types": [],
+      "expected_status": "APPROVED_PARTIAL",
+      "observed_notice_status": "APPROVED_PARTIAL",
+      "recomputed_status": "APPROVED_PARTIAL",
+      "expected_payable": "17588.00",
+      "observed_notice_payable": "17588.00",
+      "recomputed_payable": "17588.00",
+      "status_match": true,
+      "amount_match": true,
+      "notice_discrepancy_detected": false,
+      "clean_case_false_alarm": false,
+      "human_review_reasons": [],
+      "deductions": [
+        {
+          "item_code": "DEMO_COMPANION",
+          "item_name": "陪护费",
+          "amount": "912.00",
+          "reason": "演示合同：非医疗陪护费用除外",
+          "rule_id": "CG-DEMO-EXCLUSION-1"
+        },
+        {
+          "item_code": "DEMO_TONIC",
+          "item_name": "滋补类中药",
+          "amount": "3990.00",
+          "reason": "演示合同：滋补类药品除外",
+          "rule_id": "CG-DEMO-EXCLUSION-1"
+        }
+      ],
+      "independent_human_gold_review": true,
+      "gold_reviewer": "审核员1",
+      "gold_notes": [
+        "已知缺口2：annual_limit 仅映射一般医疗保险金 200 万元；特定疾病医疗保险金 200 万元分项限额与保证续保期间 800 万元总限额未参与理算。",
+        "已知缺口3：hospital_scope 的排除机构（疗养院/护理院/康复机构/戒酒戒毒中心/精神心理治疗中心/联合医院或联合病房）未映射到理算器；特需部/VIP/国际部由 department=普通部 逻辑覆盖。"
+      ]
+    },
+    {
+      "case_id": "CG_5F35B0577251",
+      "rule_release": "real-terms-3a7c3845e2b1",
+      "rule_source": "certified_real_terms",
+      "contract_version": "real-terms-3a7c3845e2b1",
+      "expected_clean": true,
+      "expected_error_types": [],
+      "expected_status": "PENDING_DOCUMENTS",
+      "observed_notice_status": "PENDING_DOCUMENTS",
+      "recomputed_status": "PENDING_DOCUMENTS",
+      "expected_payable": "0.00",
+      "observed_notice_payable": "0.00",
+      "recomputed_payable": "0.00",
+      "status_match": true,
+      "amount_match": true,
+      "notice_discrepancy_detected": false,
+      "clean_case_false_alarm": false,
+      "human_review_reasons": [
+        "缺少出院小结，不反推缺失材料"
+      ],
+      "deductions": [],
+      "independent_human_gold_review": true,
+      "gold_reviewer": "审核员1",
+      "gold_notes": [
+        "已知缺口2：annual_limit 仅映射一般医疗保险金 200 万元；特定疾病医疗保险金 200 万元分项限额与保证续保期间 800 万元总限额未参与理算。",
+        "已知缺口3：hospital_scope 的排除机构（疗养院/护理院/康复机构/戒酒戒毒中心/精神心理治疗中心/联合医院或联合病房）未映射到理算器；特需部/VIP/国际部由 department=普通部 逻辑覆盖。"
+      ]
+    },
+    {
+      "case_id": "CG_69FC9F96B1A6",
+      "rule_release": "real-terms-3a7c3845e2b1",
+      "rule_source": "certified_real_terms",
+      "contract_version": "real-terms-3a7c3845e2b1",
+      "expected_clean": true,
+      "expected_error_types": [],
+      "expected_status": "APPROVED_PARTIAL",
+      "observed_notice_status": "APPROVED_PARTIAL",
+      "recomputed_status": "APPROVED_PARTIAL",
+      "expected_payable": "12506.00",
+      "observed_notice_payable": "12506.00",
+      "recomputed_payable": "12506.00",
+      "status_match": true,
+      "amount_match": true,
+      "notice_discrepancy_detected": false,
+      "clean_case_false_alarm": false,
+      "human_review_reasons": [],
+      "deductions": [
+        {
+          "item_code": "DEMO_COMPANION",
+          "item_name": "陪护费",
+          "amount": "744.00",
+          "reason": "演示合同：非医疗陪护费用除外",
+          "rule_id": "CG-DEMO-EXCLUSION-1"
+        },
+        {
+          "item_code": "DEMO_TONIC",
+          "item_name": "滋补类中药",
+          "amount": "3255.00",
+          "reason": "演示合同：滋补类药品除外",
+          "rule_id": "CG-DEMO-EXCLUSION-1"
+        }
+      ],
+      "independent_human_gold_review": true,
+      "gold_reviewer": "审核员1",
+      "gold_notes": [
+        "已知缺口2：annual_limit 仅映射一般医疗保险金 200 万元；特定疾病医疗保险金 200 万元分项限额与保证续保期间 800 万元总限额未参与理算。",
+        "已知缺口3：hospital_scope 的排除机构（疗养院/护理院/康复机构/戒酒戒毒中心/精神心理治疗中心/联合医院或联合病房）未映射到理算器；特需部/VIP/国际部由 department=普通部 逻辑覆盖。"
+      ]
+    },
+    {
+      "case_id": "CG_6B7882DE4341",
+      "rule_release": "real-terms-3a7c3845e2b1",
+      "rule_source": "certified_real_terms",
+      "contract_version": "real-terms-3a7c3845e2b1",
+      "expected_clean": true,
+      "expected_error_types": [],
+      "expected_status": "REJECTED_INACTIVE_POLICY",
+      "observed_notice_status": "REJECTED_INACTIVE_POLICY",
+      "recomputed_status": "REJECTED_INACTIVE_POLICY",
+      "expected_payable": "0.00",
+      "observed_notice_payable": "0.00",
+      "recomputed_payable": "0.00",
+      "status_match": true,
+      "amount_match": true,
+      "notice_discrepancy_detected": false,
+      "clean_case_false_alarm": false,
+      "human_review_reasons": [
+        "就诊日不在保单有效期内"
+      ],
+      "deductions": [],
+      "independent_human_gold_review": true,
+      "gold_reviewer": "审核员1",
+      "gold_notes": [
+        "已知缺口2：annual_limit 仅映射一般医疗保险金 200 万元；特定疾病医疗保险金 200 万元分项限额与保证续保期间 800 万元总限额未参与理算。",
+        "已知缺口3：hospital_scope 的排除机构（疗养院/护理院/康复机构/戒酒戒毒中心/精神心理治疗中心/联合医院或联合病房）未映射到理算器；特需部/VIP/国际部由 department=普通部 逻辑覆盖。"
+      ]
+    },
+    {
+      "case_id": "CG_85A207840026",
+      "rule_release": "real-terms-3a7c3845e2b1",
+      "rule_source": "certified_real_terms",
+      "contract_version": "real-terms-3a7c3845e2b1",
+      "expected_clean": true,
+      "expected_error_types": [],
+      "expected_status": "PENDING_UNDERWRITING_REVIEW",
+      "observed_notice_status": "PENDING_UNDERWRITING_REVIEW",
+      "recomputed_status": "PENDING_UNDERWRITING_REVIEW",
+      "expected_payable": "0.00",
+      "observed_notice_payable": "0.00",
+      "recomputed_payable": "0.00",
+      "status_match": true,
+      "amount_match": true,
+      "notice_discrepancy_detected": false,
+      "clean_case_false_alarm": false,
+      "human_review_reasons": [
+        "HD_Q_THYROID:存在投保前相关病史且告知为否，需人工核保回溯"
+      ],
+      "deductions": [],
+      "independent_human_gold_review": true,
+      "gold_reviewer": "审核员1",
+      "gold_notes": [
+        "已知缺口2：annual_limit 仅映射一般医疗保险金 200 万元；特定疾病医疗保险金 200 万元分项限额与保证续保期间 800 万元总限额未参与理算。",
+        "已知缺口3：hospital_scope 的排除机构（疗养院/护理院/康复机构/戒酒戒毒中心/精神心理治疗中心/联合医院或联合病房）未映射到理算器；特需部/VIP/国际部由 department=普通部 逻辑覆盖。"
+      ]
+    },
+    {
+      "case_id": "CG_8714152B1A62",
+      "rule_release": "real-terms-3a7c3845e2b1",
+      "rule_source": "certified_real_terms",
+      "contract_version": "real-terms-3a7c3845e2b1",
+      "expected_clean": true,
+      "expected_error_types": [],
+      "expected_status": "PENDING_PREEXISTING_REVIEW",
+      "observed_notice_status": "PENDING_PREEXISTING_REVIEW",
+      "recomputed_status": "PENDING_PREEXISTING_REVIEW",
+      "expected_payable": "0.00",
+      "observed_notice_payable": "0.00",
+      "recomputed_payable": "0.00",
+      "status_match": true,
+      "amount_match": true,
+      "notice_discrepancy_detected": false,
+      "clean_case_false_alarm": false,
+      "human_review_reasons": [
+        "HIST_DIABETES_001:投保前疾病与本次诊断相关（ICD共同类目 E11.900），需人工既往症复核"
+      ],
+      "deductions": [],
+      "independent_human_gold_review": true,
+      "gold_reviewer": "审核员1",
+      "gold_notes": [
+        "已知缺口2：annual_limit 仅映射一般医疗保险金 200 万元；特定疾病医疗保险金 200 万元分项限额与保证续保期间 800 万元总限额未参与理算。",
+        "已知缺口3：hospital_scope 的排除机构（疗养院/护理院/康复机构/戒酒戒毒中心/精神心理治疗中心/联合医院或联合病房）未映射到理算器；特需部/VIP/国际部由 department=普通部 逻辑覆盖。"
+      ]
+    },
+    {
+      "case_id": "CG_88FF7ABE815E",
+      "rule_release": "real-terms-3a7c3845e2b1",
+      "rule_source": "certified_real_terms",
+      "contract_version": "real-terms-3a7c3845e2b1",
+      "expected_clean": true,
+      "expected_error_types": [],
+      "expected_status": "APPROVED_PARTIAL",
+      "observed_notice_status": "APPROVED_PARTIAL",
+      "recomputed_status": "APPROVED_PARTIAL",
+      "expected_payable": "10812.00",
+      "observed_notice_payable": "10812.00",
+      "recomputed_payable": "10812.00",
+      "status_match": true,
+      "amount_match": true,
+      "notice_discrepancy_detected": false,
+      "clean_case_false_alarm": false,
+      "human_review_reasons": [],
+      "deductions": [
+        {
+          "item_code": "DEMO_COMPANION",
+          "item_name": "陪护费",
+          "amount": "688.00",
+          "reason": "演示合同：非医疗陪护费用除外",
+          "rule_id": "CG-DEMO-EXCLUSION-1"
+        },
+        {
+          "item_code": "DEMO_TONIC",
+          "item_name": "滋补类中药",
+          "amount": "3010.00",
+          "reason": "演示合同：滋补类药品除外",
+          "rule_id": "CG-DEMO-EXCLUSION-1"
+        }
+      ],
+      "independent_human_gold_review": true,
+      "gold_reviewer": "审核员1",
+      "gold_notes": [
+        "已知缺口2：annual_limit 仅映射一般医疗保险金 200 万元；特定疾病医疗保险金 200 万元分项限额与保证续保期间 800 万元总限额未参与理算。",
+        "已知缺口3：hospital_scope 的排除机构（疗养院/护理院/康复机构/戒酒戒毒中心/精神心理治疗中心/联合医院或联合病房）未映射到理算器；特需部/VIP/国际部由 department=普通部 逻辑覆盖。"
+      ]
+    },
+    {
+      "case_id": "CG_AC6E5A48263F",
+      "rule_release": "real-terms-3a7c3845e2b1",
+      "rule_source": "certified_real_terms",
+      "contract_version": "real-terms-3a7c3845e2b1",
+      "expected_clean": true,
+      "expected_error_types": [],
+      "expected_status": "APPROVED_PARTIAL",
+      "observed_notice_status": "APPROVED_PARTIAL",
+      "recomputed_status": "APPROVED_PARTIAL",
+      "expected_payable": "17346.00",
+      "observed_notice_payable": "17346.00",
+      "recomputed_payable": "17346.00",
+      "status_match": true,
+      "amount_match": true,
+      "notice_discrepancy_detected": false,
+      "clean_case_false_alarm": false,
+      "human_review_reasons": [],
+      "deductions": [
+        {
+          "item_code": "DEMO_COMPANION",
+          "item_name": "陪护费",
+          "amount": "904.00",
+          "reason": "演示合同：非医疗陪护费用除外",
+          "rule_id": "CG-DEMO-EXCLUSION-1"
+        },
+        {
+          "item_code": "DEMO_TONIC",
+          "item_name": "滋补类中药",
+          "amount": "3955.00",
+          "reason": "演示合同：滋补类药品除外",
+          "rule_id": "CG-DEMO-EXCLUSION-1"
+        }
+      ],
+      "independent_human_gold_review": true,
+      "gold_reviewer": "审核员1",
+      "gold_notes": [
+        "已知缺口2：annual_limit 仅映射一般医疗保险金 200 万元；特定疾病医疗保险金 200 万元分项限额与保证续保期间 800 万元总限额未参与理算。",
+        "已知缺口3：hospital_scope 的排除机构（疗养院/护理院/康复机构/戒酒戒毒中心/精神心理治疗中心/联合医院或联合病房）未映射到理算器；特需部/VIP/国际部由 department=普通部 逻辑覆盖。"
+      ]
+    },
+    {
+      "case_id": "CG_AEFBEAA56465",
+      "rule_release": "real-terms-3a7c3845e2b1",
+      "rule_source": "certified_real_terms",
+      "contract_version": "real-terms-3a7c3845e2b1",
+      "expected_clean": true,
+      "expected_error_types": [],
+      "expected_status": "APPROVED_PARTIAL",
+      "observed_notice_status": "APPROVED_PARTIAL",
+      "recomputed_status": "APPROVED_PARTIAL",
+      "expected_payable": "12748.00",
+      "observed_notice_payable": "12748.00",
+      "recomputed_payable": "12748.00",
+      "status_match": true,
+      "amount_match": true,
+      "notice_discrepancy_detected": false,
+      "clean_case_false_alarm": false,
+      "human_review_reasons": [],
+      "deductions": [
+        {
+          "item_code": "DEMO_COMPANION",
+          "item_name": "陪护费",
+          "amount": "752.00",
+          "reason": "演示合同：非医疗陪护费用除外",
+          "rule_id": "CG-DEMO-EXCLUSION-1"
+        },
+        {
+          "item_code": "DEMO_TONIC",
+          "item_name": "滋补类中药",
+          "amount": "3290.00",
+          "reason": "演示合同：滋补类药品除外",
+          "rule_id": "CG-DEMO-EXCLUSION-1"
+        }
+      ],
+      "independent_human_gold_review": true,
+      "gold_reviewer": "审核员1",
+      "gold_notes": [
+        "已知缺口2：annual_limit 仅映射一般医疗保险金 200 万元；特定疾病医疗保险金 200 万元分项限额与保证续保期间 800 万元总限额未参与理算。",
+        "已知缺口3：hospital_scope 的排除机构（疗养院/护理院/康复机构/戒酒戒毒中心/精神心理治疗中心/联合医院或联合病房）未映射到理算器；特需部/VIP/国际部由 department=普通部 逻辑覆盖。"
+      ]
+    },
+    {
+      "case_id": "CG_B132008254C5",
+      "rule_release": "real-terms-3a7c3845e2b1",
+      "rule_source": "certified_real_terms",
+      "contract_version": "real-terms-3a7c3845e2b1",
+      "expected_clean": true,
+      "expected_error_types": [],
+      "expected_status": "APPROVED_PARTIAL",
+      "observed_notice_status": "APPROVED_PARTIAL",
+      "recomputed_status": "APPROVED_PARTIAL",
+      "expected_payable": "12264.00",
+      "observed_notice_payable": "12264.00",
+      "recomputed_payable": "12264.00",
+      "status_match": true,
+      "amount_match": true,
+      "notice_discrepancy_detected": false,
+      "clean_case_false_alarm": false,
+      "human_review_reasons": [],
+      "deductions": [
+        {
+          "item_code": "DEMO_COMPANION",
+          "item_name": "陪护费",
+          "amount": "736.00",
+          "reason": "演示合同：非医疗陪护费用除外",
+          "rule_id": "CG-DEMO-EXCLUSION-1"
+        },
+        {
+          "item_code": "DEMO_TONIC",
+          "item_name": "滋补类中药",
+          "amount": "3220.00",
+          "reason": "演示合同：滋补类药品除外",
+          "rule_id": "CG-DEMO-EXCLUSION-1"
+        }
+      ],
+      "independent_human_gold_review": true,
+      "gold_reviewer": "审核员1",
+      "gold_notes": [
+        "已知缺口2：annual_limit 仅映射一般医疗保险金 200 万元；特定疾病医疗保险金 200 万元分项限额与保证续保期间 800 万元总限额未参与理算。",
+        "已知缺口3：hospital_scope 的排除机构（疗养院/护理院/康复机构/戒酒戒毒中心/精神心理治疗中心/联合医院或联合病房）未映射到理算器；特需部/VIP/国际部由 department=普通部 逻辑覆盖。"
+      ]
+    },
+    {
+      "case_id": "CG_B864F1D435A4",
+      "rule_release": "real-terms-3a7c3845e2b1",
+      "rule_source": "certified_real_terms",
+      "contract_version": "real-terms-3a7c3845e2b1",
+      "expected_clean": true,
+      "expected_error_types": [],
+      "expected_status": "APPROVED_PARTIAL",
+      "observed_notice_status": "APPROVED_PARTIAL",
+      "recomputed_status": "APPROVED_PARTIAL",
+      "expected_payable": "10812.00",
+      "observed_notice_payable": "10812.00",
+      "recomputed_payable": "10812.00",
+      "status_match": true,
+      "amount_match": true,
+      "notice_discrepancy_detected": false,
+      "clean_case_false_alarm": false,
+      "human_review_reasons": [],
+      "deductions": [
+        {
+          "item_code": "DEMO_COMPANION",
+          "item_name": "陪护费",
+          "amount": "688.00",
+          "reason": "演示合同：非医疗陪护费用除外",
+          "rule_id": "CG-DEMO-EXCLUSION-1"
+        },
+        {
+          "item_code": "DEMO_TONIC",
+          "item_name": "滋补类中药",
+          "amount": "3010.00",
+          "reason": "演示合同：滋补类药品除外",
+          "rule_id": "CG-DEMO-EXCLUSION-1"
+        }
+      ],
+      "independent_human_gold_review": true,
+      "gold_reviewer": "审核员1",
+      "gold_notes": [
+        "已知缺口2：annual_limit 仅映射一般医疗保险金 200 万元；特定疾病医疗保险金 200 万元分项限额与保证续保期间 800 万元总限额未参与理算。",
+        "已知缺口3：hospital_scope 的排除机构（疗养院/护理院/康复机构/戒酒戒毒中心/精神心理治疗中心/联合医院或联合病房）未映射到理算器；特需部/VIP/国际部由 department=普通部 逻辑覆盖。"
+      ]
+    },
+    {
+      "case_id": "CG_B88F6252A6EF",
+      "rule_release": "real-terms-3a7c3845e2b1",
+      "rule_source": "certified_real_terms",
+      "contract_version": "real-terms-3a7c3845e2b1",
+      "expected_clean": true,
+      "expected_error_types": [],
+      "expected_status": "REJECTED_WAITING_PERIOD",
+      "observed_notice_status": "REJECTED_WAITING_PERIOD",
+      "recomputed_status": "REJECTED_WAITING_PERIOD",
+      "expected_payable": "0.00",
+      "observed_notice_payable": "0.00",
+      "recomputed_payable": "0.00",
+      "status_match": true,
+      "amount_match": true,
+      "notice_discrepancy_detected": false,
+      "clean_case_false_alarm": false,
+      "human_review_reasons": [
+        "疾病就诊发生在演示等待期内"
+      ],
+      "deductions": [],
+      "independent_human_gold_review": true,
+      "gold_reviewer": "审核员1",
+      "gold_notes": [
+        "已知缺口2：annual_limit 仅映射一般医疗保险金 200 万元；特定疾病医疗保险金 200 万元分项限额与保证续保期间 800 万元总限额未参与理算。",
+        "已知缺口3：hospital_scope 的排除机构（疗养院/护理院/康复机构/戒酒戒毒中心/精神心理治疗中心/联合医院或联合病房）未映射到理算器；特需部/VIP/国际部由 department=普通部 逻辑覆盖。"
+      ]
+    },
+    {
+      "case_id": "CG_B8B5A2F8B128",
+      "rule_release": "real-terms-3a7c3845e2b1",
+      "rule_source": "certified_real_terms",
+      "contract_version": "real-terms-3a7c3845e2b1",
+      "expected_clean": true,
+      "expected_error_types": [],
+      "expected_status": "APPROVED_PARTIAL",
+      "observed_notice_status": "APPROVED_PARTIAL",
+      "recomputed_status": "APPROVED_PARTIAL",
+      "expected_payable": "5000.00",
+      "observed_notice_payable": "5000.00",
+      "recomputed_payable": "5000.00",
+      "status_match": true,
+      "amount_match": true,
+      "notice_discrepancy_detected": false,
+      "clean_case_false_alarm": false,
+      "human_review_reasons": [],
+      "deductions": [
+        {
+          "item_code": "DEMO_COMPANION",
+          "item_name": "陪护费",
+          "amount": "792.00",
+          "reason": "演示合同：非医疗陪护费用除外",
+          "rule_id": "CG-DEMO-EXCLUSION-1"
+        },
+        {
+          "item_code": "DEMO_TONIC",
+          "item_name": "滋补类中药",
+          "amount": "3465.00",
+          "reason": "演示合同：滋补类药品除外",
+          "rule_id": "CG-DEMO-EXCLUSION-1"
+        }
+      ],
+      "independent_human_gold_review": true,
+      "gold_reviewer": "审核员1",
+      "gold_notes": [
+        "补案覆盖：annual_limit binding（一般医疗年度限额 200 万元封顶，剩余限额 5000 元，实赔 5000 元）。"
+      ]
+    },
+    {
+      "case_id": "CG_C1A4942B4442",
+      "rule_release": "real-terms-3a7c3845e2b1",
+      "rule_source": "certified_real_terms",
+      "contract_version": "real-terms-3a7c3845e2b1",
+      "expected_clean": true,
+      "expected_error_types": [],
+      "expected_status": "APPROVED_PARTIAL",
+      "observed_notice_status": "APPROVED_PARTIAL",
+      "recomputed_status": "APPROVED_PARTIAL",
+      "expected_payable": "17830.00",
+      "observed_notice_payable": "17830.00",
+      "recomputed_payable": "17830.00",
+      "status_match": true,
+      "amount_match": true,
+      "notice_discrepancy_detected": false,
+      "clean_case_false_alarm": false,
+      "human_review_reasons": [],
+      "deductions": [
+        {
+          "item_code": "DEMO_COMPANION",
+          "item_name": "陪护费",
+          "amount": "920.00",
+          "reason": "演示合同：非医疗陪护费用除外",
+          "rule_id": "CG-DEMO-EXCLUSION-1"
+        },
+        {
+          "item_code": "DEMO_TONIC",
+          "item_name": "滋补类中药",
+          "amount": "4025.00",
+          "reason": "演示合同：滋补类药品除外",
+          "rule_id": "CG-DEMO-EXCLUSION-1"
+        }
+      ],
+      "independent_human_gold_review": true,
+      "gold_reviewer": "审核员1",
+      "gold_notes": [
+        "已知缺口2：annual_limit 仅映射一般医疗保险金 200 万元；特定疾病医疗保险金 200 万元分项限额与保证续保期间 800 万元总限额未参与理算。",
+        "已知缺口3：hospital_scope 的排除机构（疗养院/护理院/康复机构/戒酒戒毒中心/精神心理治疗中心/联合医院或联合病房）未映射到理算器；特需部/VIP/国际部由 department=普通部 逻辑覆盖。"
+      ]
+    },
+    {
+      "case_id": "CG_D2C28D6ABA6E",
+      "rule_release": "real-terms-3a7c3845e2b1",
+      "rule_source": "certified_real_terms",
+      "contract_version": "real-terms-3a7c3845e2b1",
+      "expected_clean": true,
+      "expected_error_types": [],
+      "expected_status": "REJECTED_WAITING_PERIOD",
+      "observed_notice_status": "REJECTED_WAITING_PERIOD",
+      "recomputed_status": "REJECTED_WAITING_PERIOD",
+      "expected_payable": "0.00",
+      "observed_notice_payable": "0.00",
+      "recomputed_payable": "0.00",
+      "status_match": true,
+      "amount_match": true,
+      "notice_discrepancy_detected": false,
+      "clean_case_false_alarm": false,
+      "human_review_reasons": [
+        "疾病就诊发生在演示等待期内"
+      ],
+      "deductions": [],
+      "independent_human_gold_review": true,
+      "gold_reviewer": "审核员1",
+      "gold_notes": [
+        "已知缺口2：annual_limit 仅映射一般医疗保险金 200 万元；特定疾病医疗保险金 200 万元分项限额与保证续保期间 800 万元总限额未参与理算。",
+        "已知缺口3：hospital_scope 的排除机构（疗养院/护理院/康复机构/戒酒戒毒中心/精神心理治疗中心/联合医院或联合病房）未映射到理算器；特需部/VIP/国际部由 department=普通部 逻辑覆盖。"
+      ]
+    },
+    {
+      "case_id": "CG_D9D179EBE7FB",
+      "rule_release": "real-terms-3a7c3845e2b1",
+      "rule_source": "certified_real_terms",
+      "contract_version": "real-terms-3a7c3845e2b1",
+      "expected_clean": true,
+      "expected_error_types": [],
+      "expected_status": "APPROVED_PARTIAL",
+      "observed_notice_status": "APPROVED_PARTIAL",
+      "recomputed_status": "APPROVED_PARTIAL",
+      "expected_payable": "13716.00",
+      "observed_notice_payable": "13716.00",
+      "recomputed_payable": "13716.00",
+      "status_match": true,
+      "amount_match": true,
+      "notice_discrepancy_detected": false,
+      "clean_case_false_alarm": false,
+      "human_review_reasons": [],
+      "deductions": [
+        {
+          "item_code": "DEMO_COMPANION",
+          "item_name": "陪护费",
+          "amount": "784.00",
+          "reason": "演示合同：非医疗陪护费用除外",
+          "rule_id": "CG-DEMO-EXCLUSION-1"
+        },
+        {
+          "item_code": "DEMO_TONIC",
+          "item_name": "滋补类中药",
+          "amount": "3430.00",
+          "reason": "演示合同：滋补类药品除外",
+          "rule_id": "CG-DEMO-EXCLUSION-1"
+        }
+      ],
+      "independent_human_gold_review": true,
+      "gold_reviewer": "审核员1",
+      "gold_notes": [
+        "已知缺口2：annual_limit 仅映射一般医疗保险金 200 万元；特定疾病医疗保险金 200 万元分项限额与保证续保期间 800 万元总限额未参与理算。",
+        "已知缺口3：hospital_scope 的排除机构（疗养院/护理院/康复机构/戒酒戒毒中心/精神心理治疗中心/联合医院或联合病房）未映射到理算器；特需部/VIP/国际部由 department=普通部 逻辑覆盖。"
+      ]
+    },
+    {
+      "case_id": "CG_F19B64B3903B",
+      "rule_release": "real-terms-3a7c3845e2b1",
+      "rule_source": "certified_real_terms",
+      "contract_version": "real-terms-3a7c3845e2b1",
+      "expected_clean": true,
+      "expected_error_types": [],
+      "expected_status": "APPROVED_PARTIAL",
+      "observed_notice_status": "APPROVED_PARTIAL",
+      "recomputed_status": "APPROVED_PARTIAL",
+      "expected_payable": "15410.00",
+      "observed_notice_payable": "15410.00",
+      "recomputed_payable": "15410.00",
+      "status_match": true,
+      "amount_match": true,
+      "notice_discrepancy_detected": false,
+      "clean_case_false_alarm": false,
+      "human_review_reasons": [],
+      "deductions": [
+        {
+          "item_code": "DEMO_COMPANION",
+          "item_name": "陪护费",
+          "amount": "840.00",
+          "reason": "演示合同：非医疗陪护费用除外",
+          "rule_id": "CG-DEMO-EXCLUSION-1"
+        },
+        {
+          "item_code": "DEMO_TONIC",
+          "item_name": "滋补类中药",
+          "amount": "3675.00",
+          "reason": "演示合同：滋补类药品除外",
+          "rule_id": "CG-DEMO-EXCLUSION-1"
+        }
+      ],
+      "independent_human_gold_review": true,
+      "gold_reviewer": "审核员1",
+      "gold_notes": [
+        "已知缺口2：annual_limit 仅映射一般医疗保险金 200 万元；特定疾病医疗保险金 200 万元分项限额与保证续保期间 800 万元总限额未参与理算。",
+        "已知缺口3：hospital_scope 的排除机构（疗养院/护理院/康复机构/戒酒戒毒中心/精神心理治疗中心/联合医院或联合病房）未映射到理算器；特需部/VIP/国际部由 department=普通部 逻辑覆盖。"
+      ]
+    },
+    {
+      "case_id": "CG_F8FB0CB5819A",
+      "rule_release": "real-terms-3a7c3845e2b1",
+      "rule_source": "certified_real_terms",
+      "contract_version": "real-terms-3a7c3845e2b1",
+      "expected_clean": true,
+      "expected_error_types": [],
+      "expected_status": "APPROVED_PARTIAL",
+      "observed_notice_status": "APPROVED_PARTIAL",
+      "recomputed_status": "APPROVED_PARTIAL",
+      "expected_payable": "14926.00",
+      "observed_notice_payable": "14926.00",
+      "recomputed_payable": "14926.00",
+      "status_match": true,
+      "amount_match": true,
+      "notice_discrepancy_detected": false,
+      "clean_case_false_alarm": false,
+      "human_review_reasons": [],
+      "deductions": [
+        {
+          "item_code": "DEMO_COMPANION",
+          "item_name": "陪护费",
+          "amount": "824.00",
+          "reason": "演示合同：非医疗陪护费用除外",
+          "rule_id": "CG-DEMO-EXCLUSION-1"
+        },
+        {
+          "item_code": "DEMO_TONIC",
+          "item_name": "滋补类中药",
+          "amount": "3605.00",
+          "reason": "演示合同：滋补类药品除外",
+          "rule_id": "CG-DEMO-EXCLUSION-1"
+        }
+      ],
+      "independent_human_gold_review": true,
+      "gold_reviewer": "审核员1",
+      "gold_notes": [
+        "已知缺口2：annual_limit 仅映射一般医疗保险金 200 万元；特定疾病医疗保险金 200 万元分项限额与保证续保期间 800 万元总限额未参与理算。",
+        "已知缺口3：hospital_scope 的排除机构（疗养院/护理院/康复机构/戒酒戒毒中心/精神心理治疗中心/联合医院或联合病房）未映射到理算器；特需部/VIP/国际部由 department=普通部 逻辑覆盖。"
+      ]
+    }
+  ],
+  "created_at": "2026-12-15T08:58:52.107264+00:00",
+  "note": "20案为某安 e生保认证参数口径的内部合成回归；金标准已人工确认，但不是真实保险理赔准确率。"
+}

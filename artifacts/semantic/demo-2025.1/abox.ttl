@@ -1,0 +1,211 @@
+@prefix cg: <https://claimguard.local/ontology#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+cg:CG-V2024-ANNUAL_LIMIT a cg:Rule ;
+    cg:expression "min(ratio_amount, annual_limit - prior_paid_amount)" ;
+    cg:parameter "amount=200000.00",
+        "currency=CNY" ;
+    cg:release "demo-2025.1" ;
+    cg:reviewStatus "synthetic_fixture_approved" ;
+    cg:ruleType "annual_limit" ;
+    cg:sourceAnchor "CG-DEMO-2024-2.4" ;
+    cg:sourceText "年度限额：200000.00元"@zh ;
+    cg:validFrom "2024-01-01"^^xsd:date ;
+    cg:validTo "2024-12-31"^^xsd:date .
+
+cg:CG-V2024-DEDUCTIBLE a cg:Rule ;
+    cg:expression "max(eligible_amount - annual_deductible, 0)" ;
+    cg:parameter "amount=10000.00",
+        "currency=CNY" ;
+    cg:release "demo-2025.1" ;
+    cg:reviewStatus "synthetic_fixture_approved" ;
+    cg:ruleType "deductible" ;
+    cg:sourceAnchor "CG-DEMO-2024-2.4" ;
+    cg:sourceText "年度免赔额：10000.00元"@zh ;
+    cg:validFrom "2024-01-01"^^xsd:date ;
+    cg:validTo "2024-12-31"^^xsd:date .
+
+cg:CG-V2024-DIAGNOSIS_CODE_VALID a cg:Rule ;
+    cg:expression "primary_diagnosis_code IN icd10_clinical_table" ;
+    cg:parameter "count=34708",
+        "table=ICD-10-国家临床版2.0" ;
+    cg:release "demo-2025.1" ;
+    cg:reviewStatus "synthetic_fixture_approved" ;
+    cg:ruleType "diagnosis_code_valid" ;
+    cg:sourceAnchor "CG-DEMO-2024-2.4" ;
+    cg:sourceText "主诊断编码必须在 ICD-10 国家临床版 2.0 编码表内"@zh ;
+    cg:validFrom "2024-01-01"^^xsd:date ;
+    cg:validTo "2024-12-31"^^xsd:date .
+
+cg:CG-V2024-DRUG_INDICATION_MATCH a cg:Rule ;
+    cg:expression "special_drug.indications CONTAINS primary_diagnosis_text" ;
+    cg:parameter "count=58",
+        "table=中保协-药品保障推荐清单-第一版-2026" ;
+    cg:release "demo-2025.1" ;
+    cg:reviewStatus "synthetic_fixture_approved" ;
+    cg:ruleType "drug_indication_match" ;
+    cg:sourceAnchor "CG-DEMO-2024-2.4" ;
+    cg:sourceText "特药费用必须与主诊断适应症匹配；不匹配进入医学用药复核"@zh ;
+    cg:validFrom "2024-01-01"^^xsd:date ;
+    cg:validTo "2024-12-31"^^xsd:date .
+
+cg:CG-V2024-EXCLUSIONS a cg:Rule ;
+    cg:expression "exclude items where contract_eligible is false" ;
+    cg:parameter "decision=deterministic_bill_item_eligibility" ;
+    cg:release "demo-2025.1" ;
+    cg:reviewStatus "synthetic_fixture_approved" ;
+    cg:ruleType "exclusions" ;
+    cg:sourceAnchor "CG-DEMO-2024-2.4" ;
+    cg:sourceText "演示除外：非医疗陪护费用、滋补类药品"@zh ;
+    cg:validFrom "2024-01-01"^^xsd:date ;
+    cg:validTo "2024-12-31"^^xsd:date .
+
+cg:CG-V2024-HOSPITAL_SCOPE a cg:Rule ;
+    cg:expression "qualification_valid AND is_public AND level IN eligible_levels AND department == '普通部'" ;
+    cg:parameter "department=普通部",
+        "eligible_levels=二级及以上" ;
+    cg:release "demo-2025.1" ;
+    cg:reviewStatus "synthetic_fixture_approved" ;
+    cg:ruleType "hospital_scope" ;
+    cg:sourceAnchor "CG-DEMO-2024-2.4" ;
+    cg:sourceText "二级及以上公立医院普通部（演示约定）"@zh ;
+    cg:validFrom "2024-01-01"^^xsd:date ;
+    cg:validTo "2024-12-31"^^xsd:date .
+
+cg:CG-V2024-REIMBURSEMENT_RATIO a cg:Rule ;
+    cg:expression "after_deductible * reimbursement_ratio" ;
+    cg:parameter "ratio=1.00" ;
+    cg:release "demo-2025.1" ;
+    cg:reviewStatus "synthetic_fixture_approved" ;
+    cg:ruleType "reimbursement_ratio" ;
+    cg:sourceAnchor "CG-DEMO-2024-2.4" ;
+    cg:sourceText "演示给付比例：1.00"@zh ;
+    cg:validFrom "2024-01-01"^^xsd:date ;
+    cg:validTo "2024-12-31"^^xsd:date .
+
+cg:CG-V2024-REQUIRED_MATERIALS a cg:Rule ;
+    cg:expression "'discharge_summary' IN present_documents" ;
+    cg:parameter "required=discharge_summary" ;
+    cg:release "demo-2025.1" ;
+    cg:reviewStatus "synthetic_fixture_approved" ;
+    cg:ruleType "required_materials" ;
+    cg:sourceAnchor "CG-DEMO-2024-2.4" ;
+    cg:sourceText "必须提供出院小结"@zh ;
+    cg:validFrom "2024-01-01"^^xsd:date ;
+    cg:validTo "2024-12-31"^^xsd:date .
+
+cg:CG-V2024-WAITING_PERIOD a cg:Rule ;
+    cg:expression "admission_date >= effective_date + waiting_days" ;
+    cg:parameter "waiting_days=90" ;
+    cg:release "demo-2025.1" ;
+    cg:reviewStatus "synthetic_fixture_approved" ;
+    cg:ruleType "waiting_period" ;
+    cg:sourceAnchor "CG-DEMO-2024-2.4" ;
+    cg:sourceText "演示等待期：90日"@zh ;
+    cg:validFrom "2024-01-01"^^xsd:date ;
+    cg:validTo "2024-12-31"^^xsd:date .
+
+cg:CG-V2025-ANNUAL_LIMIT a cg:Rule ;
+    cg:expression "min(ratio_amount, annual_limit - prior_paid_amount)" ;
+    cg:parameter "amount=200000.00",
+        "currency=CNY" ;
+    cg:release "demo-2025.1" ;
+    cg:reviewStatus "synthetic_fixture_approved" ;
+    cg:ruleType "annual_limit" ;
+    cg:sourceAnchor "CG-DEMO-2025-2.4" ;
+    cg:sourceText "年度限额：200000.00元"@zh ;
+    cg:validFrom "2025-01-01"^^xsd:date ;
+    cg:validTo "2025-12-31"^^xsd:date .
+
+cg:CG-V2025-DEDUCTIBLE a cg:Rule ;
+    cg:expression "max(eligible_amount - annual_deductible, 0)" ;
+    cg:parameter "amount=8000.00",
+        "currency=CNY" ;
+    cg:release "demo-2025.1" ;
+    cg:reviewStatus "synthetic_fixture_approved" ;
+    cg:ruleType "deductible" ;
+    cg:sourceAnchor "CG-DEMO-2025-2.4" ;
+    cg:sourceText "年度免赔额：8000.00元"@zh ;
+    cg:validFrom "2025-01-01"^^xsd:date ;
+    cg:validTo "2025-12-31"^^xsd:date .
+
+cg:CG-V2025-DIAGNOSIS_CODE_VALID a cg:Rule ;
+    cg:expression "primary_diagnosis_code IN icd10_clinical_table" ;
+    cg:parameter "count=34708",
+        "table=ICD-10-国家临床版2.0" ;
+    cg:release "demo-2025.1" ;
+    cg:reviewStatus "synthetic_fixture_approved" ;
+    cg:ruleType "diagnosis_code_valid" ;
+    cg:sourceAnchor "CG-DEMO-2025-2.4" ;
+    cg:sourceText "主诊断编码必须在 ICD-10 国家临床版 2.0 编码表内"@zh ;
+    cg:validFrom "2025-01-01"^^xsd:date ;
+    cg:validTo "2025-12-31"^^xsd:date .
+
+cg:CG-V2025-DRUG_INDICATION_MATCH a cg:Rule ;
+    cg:expression "special_drug.indications CONTAINS primary_diagnosis_text" ;
+    cg:parameter "count=58",
+        "table=中保协-药品保障推荐清单-第一版-2026" ;
+    cg:release "demo-2025.1" ;
+    cg:reviewStatus "synthetic_fixture_approved" ;
+    cg:ruleType "drug_indication_match" ;
+    cg:sourceAnchor "CG-DEMO-2025-2.4" ;
+    cg:sourceText "特药费用必须与主诊断适应症匹配；不匹配进入医学用药复核"@zh ;
+    cg:validFrom "2025-01-01"^^xsd:date ;
+    cg:validTo "2025-12-31"^^xsd:date .
+
+cg:CG-V2025-EXCLUSIONS a cg:Rule ;
+    cg:expression "exclude items where contract_eligible is false" ;
+    cg:parameter "decision=deterministic_bill_item_eligibility" ;
+    cg:release "demo-2025.1" ;
+    cg:reviewStatus "synthetic_fixture_approved" ;
+    cg:ruleType "exclusions" ;
+    cg:sourceAnchor "CG-DEMO-2025-2.4" ;
+    cg:sourceText "演示除外：非医疗陪护费用、滋补类药品"@zh ;
+    cg:validFrom "2025-01-01"^^xsd:date ;
+    cg:validTo "2025-12-31"^^xsd:date .
+
+cg:CG-V2025-HOSPITAL_SCOPE a cg:Rule ;
+    cg:expression "qualification_valid AND is_public AND level IN eligible_levels AND department == '普通部'" ;
+    cg:parameter "department=普通部",
+        "eligible_levels=二级及以上" ;
+    cg:release "demo-2025.1" ;
+    cg:reviewStatus "synthetic_fixture_approved" ;
+    cg:ruleType "hospital_scope" ;
+    cg:sourceAnchor "CG-DEMO-2025-2.4" ;
+    cg:sourceText "二级及以上公立医院普通部（演示约定）"@zh ;
+    cg:validFrom "2025-01-01"^^xsd:date ;
+    cg:validTo "2025-12-31"^^xsd:date .
+
+cg:CG-V2025-REIMBURSEMENT_RATIO a cg:Rule ;
+    cg:expression "after_deductible * reimbursement_ratio" ;
+    cg:parameter "ratio=0.90" ;
+    cg:release "demo-2025.1" ;
+    cg:reviewStatus "synthetic_fixture_approved" ;
+    cg:ruleType "reimbursement_ratio" ;
+    cg:sourceAnchor "CG-DEMO-2025-2.4" ;
+    cg:sourceText "演示给付比例：0.90"@zh ;
+    cg:validFrom "2025-01-01"^^xsd:date ;
+    cg:validTo "2025-12-31"^^xsd:date .
+
+cg:CG-V2025-REQUIRED_MATERIALS a cg:Rule ;
+    cg:expression "'discharge_summary' IN present_documents" ;
+    cg:parameter "required=discharge_summary" ;
+    cg:release "demo-2025.1" ;
+    cg:reviewStatus "synthetic_fixture_approved" ;
+    cg:ruleType "required_materials" ;
+    cg:sourceAnchor "CG-DEMO-2025-2.4" ;
+    cg:sourceText "必须提供出院小结"@zh ;
+    cg:validFrom "2025-01-01"^^xsd:date ;
+    cg:validTo "2025-12-31"^^xsd:date .
+
+cg:CG-V2025-WAITING_PERIOD a cg:Rule ;
+    cg:expression "admission_date >= effective_date + waiting_days" ;
+    cg:parameter "waiting_days=30" ;
+    cg:release "demo-2025.1" ;
+    cg:reviewStatus "synthetic_fixture_approved" ;
+    cg:ruleType "waiting_period" ;
+    cg:sourceAnchor "CG-DEMO-2025-2.4" ;
+    cg:sourceText "演示等待期：30日"@zh ;
+    cg:validFrom "2025-01-01"^^xsd:date ;
+    cg:validTo "2025-12-31"^^xsd:date .
+

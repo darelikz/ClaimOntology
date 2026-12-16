@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "claimguard"
+version = "1.2.0"
+description = "Evidence-grounded synthetic claims case generator and adjudication reference"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "Apache-2.0"}
+authors = [{name = "ClaimGuard contributors"}]
+dependencies = [
+  "pydantic>=2.7,<3",
+  "reportlab>=4,<6",
+  "pdfplumber>=0.11,<1",
+  "rdflib>=7,<8",
+  "pyshacl>=0.25,<0.31",
+  "xlrd>=2.0.1,<3",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<9", "httpx>=0.27,<1"]
+web = ["fastapi>=0.115,<1", "uvicorn>=0.30,<1", "python-multipart>=0.0.9,<1"]
+
+[project.scripts]
+claimguard = "claimguard.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.data-files]
+"web" = ["web/index.html"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"

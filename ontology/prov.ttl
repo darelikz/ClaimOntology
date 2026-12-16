@@ -1,0 +1,104 @@
+@prefix : <https://claimguard.local/ontology#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# ============================================================
+# W3C PROV-O 事实级溯源
+# Entity（结论/声明/记录）— Activity（解析/核验/复算）— Agent（模型/规则/人）
+# 目标是让每一条核验底稿都能回答「这个数/这句话从哪来、谁算的、用的哪版」。
+# ============================================================
+
+#######################################################################
+# Agent：责任主体
+#######################################################################
+:AGENT_OCR a prov:SoftwareAgent ; rdfs:label "开源OCR服务"@zh .
+:AGENT_LLM a prov:SoftwareAgent ; rdfs:label "生成模型（大语言模型）"@zh .
+:AGENT_VERIFIER a prov:SoftwareAgent ; rdfs:label "异构核验模型（不同模型族）"@zh .
+:AGENT_RULE a prov:SoftwareAgent ; rdfs:label "ClaimGuard 确定性规则引擎"@zh .
+:AGENT_HUMAN a prov:Person ; rdfs:label "授权核赔人员"@zh .
+
+#######################################################################
+# Activity：生成过程（按流程状态机顺序）
+#######################################################################
+:ACT_PARSE a prov:Activity ; rdfs:label "S1 材料解析与版面分区"@zh ;
+    prov:startedAtTime "2026-11-20T09:00:00"^^xsd:dateTime ;
+    prov:wasAssociatedWith :AGENT_OCR ;
+    prov:used :RAW_NOTICE_S001 .
+
+:ACT_EXTRACT a prov:Activity ; rdfs:label "S2-S3 结构化抽取与双通道检索"@zh ;
+    prov:wasAssociatedWith :AGENT_LLM ;
+    prov:used :N001 .
+
+:ACT_ASSERT a prov:Activity ; rdfs:label "S4-S5 原子声明拆分"@zh ;
+    prov:wasAssociatedWith :AGENT_LLM ;
+    prov:used :N001 .
+
+:ACT_VERIFY a prov:Activity ; rdfs:label "S6-S7 声明级核验与完整性反查"@zh ;
+    prov:wasAssociatedWith :AGENT_VERIFIER ;
+    prov:used :AS_01 , :AS_02 , :AS_03 , :EV_P12 , :EV_P15 , :EV_P18 .
+
+:ACT_RECOMPUTE a prov:Activity ; rdfs:label "S8 claimcheck 确定性复算"@zh ;
+    prov:wasAssociatedWith :AGENT_RULE ;
+    prov:used :N001 ;
+    prov:wasAssociatedWith :TOOL_CLAIMCHECK .
+
+:ACT_REVIEW a prov:Activity ; rdfs:label "S9 人工复核与签认"@zh ;
+    prov:wasAssociatedWith :AGENT_HUMAN ;
+    prov:used :AS_01 , :AS_02 , :AS_03 .
+
+#######################################################################
+# Entity：原始材料 → 派生事实 → 结论
+#######################################################################
+:RAW_NOTICE_S001 a prov:Entity , :Document ; rdfs:label "通知书原始扫描件（演示重构）"@zh .
+
+:N001 a prov:Entity ;
+    prov:wasGeneratedBy :ACT_PARSE ;
+    prov:wasAttributedTo :AGENT_OCR ;
+    prov:wasDerivedFrom :RAW_NOTICE_S001 .
+
+:AS_01 a prov:Entity ;
+    prov:wasGeneratedBy :ACT_ASSERT ;
+    prov:wasAttributedTo :AGENT_LLM ;
+    prov:wasDerivedFrom :EV_P12 , :N001 .
+
+:AS_02 a prov:Entity ;
+    prov:wasGeneratedBy :ACT_ASSERT ;
+    prov:wasAttributedTo :AGENT_LLM ;
+    prov:wasDerivedFrom :EV_P15 , :N001 .
+
+:AS_03 a prov:Entity ;
+    prov:wasGeneratedBy :ACT_ASSERT ;
+    prov:wasAttributedTo :AGENT_LLM ;
+    prov:wasDerivedFrom :EV_P18 , :N001 .
+
+# 核验结论：结论本身也是 Entity，可继续被追问
+:VERDICT_AS_01 a prov:Entity ; rdfs:label "AS_01 核验结论：正确"@zh ;
+    prov:wasGeneratedBy :ACT_VERIFY ;
+    prov:wasAttributedTo :AGENT_VERIFIER ;
+    prov:wasDerivedFrom :AS_01 , :EV_P12 .
+
+:VERDICT_AS_02 a prov:Entity ; rdfs:label "AS_02 核验结论：错误（原文为170万元）"@zh ;
+    prov:wasGeneratedBy :ACT_VERIFY ;
+    prov:wasAttributedTo :AGENT_VERIFIER ;
+    prov:wasDerivedFrom :AS_02 , :EV_P15 .
+
+# 复算结果：明确由规则引擎产生，不由模型产生
+:CALC_S001 a prov:Entity ; rdfs:label "S001 批准金额复算结果"@zh ;
+    prov:wasGeneratedBy :ACT_RECOMPUTE ;
+    prov:wasAttributedTo :AGENT_RULE ;
+    prov:wasDerivedFrom :N001 , :BASIS_1 .
+
+# 最终底稿：人工签认
+:DOSSIER_S001 a prov:Entity ; rdfs:label "S001 核验工作底稿"@zh ;
+    prov:wasGeneratedBy :ACT_REVIEW ;
+    prov:wasAttributedTo :AGENT_HUMAN ;
+    prov:wasDerivedFrom :VERDICT_AS_01 , :VERDICT_AS_02 , :CALC_S001 .
+
+#######################################################################
+# 版本与可回放：每个 Activity 绑定快照，同输入可重放
+#######################################################################
+:ACT_PARSE prov:used :SNAP_PARSE .
+:ACT_RECOMPUTE prov:used :SNAP_RULE .
+:ACT_EXTRACT prov:used :SNAP_KNOWLEDGE .
+:ACT_VERIFY prov:used :SNAP_PARSE , :SNAP_KNOWLEDGE .
