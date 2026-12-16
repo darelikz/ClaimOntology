@@ -59,7 +59,7 @@ ClaimOntology 把保险条款 PDF 变成**可验证、可追溯、可复算**的
 - **本体与溯源**：逐案 ABOX（`cg:` 命名空间，诊断→疾病 ICD 层级链）、SHACL 门禁、PROV-O 示例链；`src/reason.py` 提供 HermiT 反证法演示。
 - **双规则来源**：`demo`（默认自编演示合同）与 `certified`（某安 e生保认证发布包）；底稿记录 `rule_source` 与 `rule_refs`。
 
-详见 [ARCHITECTURE.md](docs/ARCHITECTURE.md) · [ontology-and-verification.md](docs/ontology-and-verification.md) · [实施蓝图 v1.2](docs/design/ClaimOntology完整实施蓝图.md)。
+详见 [ARCHITECTURE.md](docs/ARCHITECTURE.md) · [ontology-and-verification.md](docs/ontology-and-verification.md)。
 
 ## 快速开始
 
@@ -100,7 +100,6 @@ claimguard/
 ├── docs/
 │   ├── QUICKSTART.md / ARCHITECTURE.md / DEMO.md / EVIDENCE.md / ROADMAP.md
 │   ├── TESTING.md / data-sources.md / ontology-and-verification.md
-│   ├── design/          # 实施蓝图 v1.2
 │   ├── examples/        # 认证案件底稿与 ABOX 示例
 │   ├── reports/         # 评测摘要与模型对比
 │   └── media/           # 演示视频 + SRT、工作台截图、架构图
@@ -113,7 +112,7 @@ claimguard/
 
 - [快速上手](docs/QUICKSTART.md) · [架构](docs/ARCHITECTURE.md) · [演示视频](docs/DEMO.md) · [验证证据](docs/EVIDENCE.md) · [路线图](docs/ROADMAP.md) · [测试](docs/TESTING.md)
 - [数据来源与使用说明](docs/data-sources.md) · [数据卡](DATA_CARD.md) · [第三方声明](THIRD_PARTY_NOTICES.md)
-- [实施蓝图 v1.2](docs/design/ClaimOntology完整实施蓝图.md) · [本体与核验过程说明](docs/ontology-and-verification.md)
+- [本体与核验过程说明](docs/ontology-and-verification.md)
 - [认证口径评测摘要](docs/reports/evaluation-certified.json) · [模型对比结果](docs/reports/model-comparison.json)
 
 ## 数据与边界声明

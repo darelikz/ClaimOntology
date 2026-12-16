@@ -58,7 +58,7 @@ See [EVIDENCE.md](docs/EVIDENCE.md) for dates, commands and limits.
 - **Ontology & provenance:** per-case ABOX (`cg:` namespace) with diagnosis→disease ICD chain, SHACL gate, PROV-O demo chain; HermiT refutation demo in `src/reason.py`.
 - **Two rule sources:** `CLAIMGUARD_RULE_SOURCE=demo` (default synthetic contract) or `certified` (某安 e生保 release). Dossiers carry `rule_source` and `rule_refs`.
 
-Details: [ARCHITECTURE.md](docs/ARCHITECTURE.md) · [ontology-and-verification.md](docs/ontology-and-verification.md) · [blueprint v1.2](docs/design/ClaimOntology完整实施蓝图.md).
+Details: [ARCHITECTURE.md](docs/ARCHITECTURE.md) · [ontology-and-verification.md](docs/ontology-and-verification.md).
 
 ## Quick Start
 
@@ -99,7 +99,6 @@ claimguard/
 ├── docs/
 │   ├── QUICKSTART.md / ARCHITECTURE.md / DEMO.md / EVIDENCE.md / ROADMAP.md
 │   ├── TESTING.md / data-sources.md / ontology-and-verification.md
-│   ├── design/          # implementation blueprint v1.2
 │   ├── examples/        # certified case dossier + ABOX example
 │   ├── reports/         # evaluation summary, model comparison
 │   └── media/           # walkthrough videos + SRT, screenshots, architecture image
@@ -112,7 +111,7 @@ claimguard/
 
 - [Quick Start](docs/QUICKSTART.md) · [Architecture](docs/ARCHITECTURE.md) · [Demo videos](docs/DEMO.md) · [Evidence](docs/EVIDENCE.md) · [Roadmap](docs/ROADMAP.md) · [Testing](docs/TESTING.md)
 - [Data sources & licensing](docs/data-sources.md) · [Data card](DATA_CARD.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
-- [Implementation blueprint v1.2 (zh)](docs/design/ClaimOntology完整实施蓝图.md) · [Ontology & verification (zh)](docs/ontology-and-verification.md)
+- [Ontology & verification (zh)](docs/ontology-and-verification.md)
 - [Evaluation summary](docs/reports/evaluation-certified.json) · [Model comparison](docs/reports/model-comparison.json)
 
 ## Data Boundary and Known Limitations

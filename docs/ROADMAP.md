@@ -1,6 +1,6 @@
 # Roadmap
 
-Updated 2026-12-16. This is a capability roadmap for the single-company (某安 e生保 2023) ClaimOntology demo, not a promise of production support. Implementation status follows the frozen blueprint [v1.2](design/ClaimOntology完整实施蓝图.md).
+Updated 2026-12-16. This is a capability roadmap for the single-company (某安 e生保 2023) ClaimOntology demo, not a promise of production support. 
 
 ## Available (in this repository)
 

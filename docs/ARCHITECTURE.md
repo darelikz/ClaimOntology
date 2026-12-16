@@ -29,7 +29,7 @@ src/claimguard/
 src/reason.py, validate.py, query.py   # standalone ontology demos (HermiT, SHACL, SPARQL)
 ```
 
-The full requirement and stage-gate document is [实施蓝图 v1.2](design/ClaimOntology完整实施蓝图.md); the ontology and per-case verification flow is described in [ontology-and-verification](ontology-and-verification.md).
+The ontology and per-case verification flow is described in [ontology-and-verification](ontology-and-verification.md).
 
 ## End-to-End Flow
 
