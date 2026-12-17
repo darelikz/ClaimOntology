@@ -111,6 +111,7 @@ claimguard/
 ## 文档导航
 
 - [快速上手](docs/QUICKSTART.md) · [架构](docs/ARCHITECTURE.md) · [演示视频](docs/DEMO.md) · [验证证据](docs/EVIDENCE.md) · [路线图](docs/ROADMAP.md) · [测试](docs/TESTING.md)
+- [CSDN 博客文章](https://blog.csdn.net/dare_kz/article/details/172566810)
 - [数据来源与使用说明](docs/data-sources.md) · [数据卡](DATA_CARD.md) · [第三方声明](THIRD_PARTY_NOTICES.md)
 - [本体与核验过程说明](docs/ontology-and-verification.md)
 - [认证口径评测摘要](docs/reports/evaluation-certified.json) · [模型对比结果](docs/reports/model-comparison.json)
