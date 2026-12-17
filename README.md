@@ -23,11 +23,11 @@ Large language models may assist extraction, but every amount is computed determ
 
 **Overview (2:09, Chinese narration + matching Chinese captions):** the full pipeline — clause rules, certified release, four-step calculation, traceable dossier, ontology, evaluation, read-only API/MCP.
 
-[▶ Open overview MP4](docs/media/claimguard-overview.zh-CN.mp4) · [Subtitles SRT](docs/media/claimguard-overview.zh-CN.srt)
+![▶ Open overview MP4](docs/media/claimguard-overview.zh-CN.mp4) · [Subtitles SRT](docs/media/claimguard-overview.zh-CN.srt)
 
 **Auditor operation (2:20, real browser recording):** switch to the risk-reviewer role, open the pending audit case, read the dossier, submit a “退回补充材料” decision, inspect an approved dossier, certified baselines, knowledge search, semantic lineage and metrics.
 
-[▶ Open auditor MP4](docs/media/claimguard-auditor.zh-CN.mp4) · [Subtitles SRT](docs/media/claimguard-auditor.zh-CN.srt)
+![▶ Open auditor MP4](docs/media/claimguard-auditor.zh-CN.mp4) · [Subtitles SRT](docs/media/claimguard-auditor.zh-CN.srt)
 
 Both videos use synthetic data only; narration is a synthetic TTS voice and captions equal the narration verbatim. Details in [docs/media/README.md](docs/media/README.md) and [docs/DEMO.md](docs/DEMO.md).
 
