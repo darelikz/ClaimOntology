@@ -6,7 +6,7 @@
 
 <p align="center">Evidence-grounded claim verification for commercial health insurance — deterministic, traceable, recomputable.</p>
 
-[简体中文](README.zh-CN.md) · [Quick Start](docs/QUICKSTART.md) · [Architecture](docs/ARCHITECTURE.md) · [Demo Videos](docs/DEMO.md) · [Evidence](docs/EVIDENCE.md) · [Roadmap](docs/ROADMAP.md)
+[简体中文](README.zh-CN.md) · [Quick Start](docs/QUICKSTART.md) · [Architecture](docs/ARCHITECTURE.md) · [Demo Videos](docs/DEMO.md) · [Evidence](docs/EVIDENCE.md) · [Roadmap](docs/ROADMAP.md) · [CSDN Blog](https://blog.csdn.net/dare_kz/article/details/172566810)
 
 **Synthetic-data research demo, not production-ready.** No real patient/claim data is included; nothing here is a real insurance claim decision, production claim engine or legal/insurance advice.
 
@@ -110,7 +110,6 @@ claimguard/
 ## Docs
 
 - [Quick Start](docs/QUICKSTART.md) · [Architecture](docs/ARCHITECTURE.md) · [Demo videos](docs/DEMO.md) · [Evidence](docs/EVIDENCE.md) · [Roadmap](docs/ROADMAP.md) · [Testing](docs/TESTING.md)
-- [Blog post (zh, CSDN)](https://blog.csdn.net/dare_kz/article/details/172566810)
 - [Data sources & licensing](docs/data-sources.md) · [Data card](DATA_CARD.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
 - [Ontology & verification (zh)](docs/ontology-and-verification.md)
 - [Evaluation summary](docs/reports/evaluation-certified.json) · [Model comparison](docs/reports/model-comparison.json)
