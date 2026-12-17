@@ -6,8 +6,8 @@ These assets were produced on 2026-12-16 for the public ClaimOntology repository
 
 | File | Length | Content |
 | --- | --- | --- |
-| ![claimguard-overview.zh-CN.mp4](claimguard-overview.zh-CN.mp4) | 2:09 | 10-slide overview: policy PDF → evidence anchors → human baselines → certified release → deterministic adjudication → traceable dossier → ontology & medical data → evaluation → read-only API/MCP |
-| ![claimguard-auditor.zh-CN.mp4](claimguard-auditor.zh-CN.mp4) | 2:20 | Real browser recording of an auditor workflow in the Web workbench: switch to 风控 role, open the pending audit case, review the dossier, submit a "退回补充材料" decision, inspect an approved dossier, calibrated 6-rule release baselines, knowledge search, semantic lineage and evaluation metrics |
+| [claimguard-overview.zh-CN.mp4](claimguard-overview.zh-CN.mp4) | 2:09 | 10-slide overview: policy PDF → evidence anchors → human baselines → certified release → deterministic adjudication → traceable dossier → ontology & medical data → evaluation → read-only API/MCP |
+| [claimguard-auditor.zh-CN.mp4](claimguard-auditor.zh-CN.mp4) | 2:20 | Real browser recording of an auditor workflow in the Web workbench: switch to 风控 role, open the pending audit case, review the dossier, submit a "退回补充材料" decision, inspect an approved dossier, calibrated 6-rule release baselines, knowledge search, semantic lineage and evaluation metrics |
 
 Both videos have Chinese narration (edge-tts `zh-CN-XiaoxiaoNeural`, a synthetic system voice — not a cloned person) and burned-in Chinese captions whose text matches the narration verbatim. Matching subtitle files are provided for download:
 

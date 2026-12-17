@@ -4,7 +4,7 @@
 
 ## 1. 产品与链路概览（2:09）
 
-- 视频：![claimguard-overview.zh-CN.mp4](media/claimguard-overview.zh-CN.mp4)
+- 视频：[claimguard-overview.zh-CN.mp4](media/claimguard-overview.zh-CN.mp4)
 - 字幕：[claimguard-overview.zh-CN.srt](media/claimguard-overview.zh-CN.srt)
 
 10 个分镜：
@@ -22,7 +22,7 @@
 
 ## 2. 审核员操作演示（2:20）
 
-- 视频：![claimguard-auditor.zh-CN.mp4](media/claimguard-auditor.zh-CN.mp4)
+- 视频：[claimguard-auditor.zh-CN.mp4](media/claimguard-auditor.zh-CN.mp4)
 - 字幕：[claimguard-auditor.zh-CN.srt](media/claimguard-auditor.zh-CN.srt)
 
 真实浏览器录屏（无头 Chromium 操作本地 Web 工作台，`CLAIMGUARD_RULE_SOURCE=certified`），13 段：

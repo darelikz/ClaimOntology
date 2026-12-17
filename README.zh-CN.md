@@ -23,11 +23,17 @@ ClaimOntology 把保险条款 PDF 变成**可验证、可追溯、可复算**的
 
 **产品与链路概览（2:09，中文口播 + 逐字一致的中文字幕）：** 条款规则、认证发布、四步确定性理算、可追溯底稿、本体、评测、只读 API/MCP。
 
-![▶ 打开概览 MP4](docs/media/claimguard-overview.zh-CN.mp4) · [字幕 SRT](docs/media/claimguard-overview.zh-CN.srt)
+
+https://github.com/user-attachments/assets/ac828d10-fff0-4e09-8af9-481f99c0f303
+
+[下载概览 MP4](docs/media/claimguard-overview.zh-CN.mp4) · [字幕 SRT](docs/media/claimguard-overview.zh-CN.srt)
 
 **审核员操作演示（2:20，真实浏览器录屏）：** 切换风控角色、打开待复核案件的底稿、填写并保存“退回补充材料”审计决定、查看已赔付案件底稿、真实条款基线、知识库检索、语义血缘与评测指标。
 
-![▶ 打开审核员操作 MP4](docs/media/claimguard-auditor.zh-CN.mp4) · [字幕 SRT](docs/media/claimguard-auditor.zh-CN.srt)
+
+https://github.com/user-attachments/assets/d4725b52-5363-442d-baf2-b056f582dcda
+
+[下载审核员操作 MP4](docs/media/claimguard-auditor.zh-CN.mp4) · [字幕 SRT](docs/media/claimguard-auditor.zh-CN.srt)
 
 两段视频均只使用合成数据；口播为合成 TTS 语音，字幕与口播逐字一致。制作说明见 [docs/media/README.md](docs/media/README.md) 与 [docs/DEMO.md](docs/DEMO.md)。
 
